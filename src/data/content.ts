@@ -4,7 +4,7 @@
 export const WHATSAPP_NUMBER = "5582996877190";
 export const WHATSAPP_DISPLAY = "(82) 99687-7190"; // (82) 99687-7190
 
-/** Mensagem base enviada no WhatsApp (UTMs são anexadas automaticamente). */
+/** Mensagem base enviada no WhatsApp (origem vira uma frase natural; UTMs vão só para os eventos). */
 export const WHATSAPP_MESSAGE =
   "Olá, PROLAV! Quero um orçamento grátis de higienização/blindagem de estofados.";
 

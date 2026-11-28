@@ -13,7 +13,15 @@ declare global {
 }
 
 // gclid/fbclid: identificam o clique do anúncio mesmo quando a campanha não tem UTM
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"] as const;
+const UTM_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
+] as const;
 const STORAGE_KEY = "prolav_utms";
 
 // Cópia de 30 dias no localStorage: o navegador do Instagram reabre o link em nova sessão e o sessionStorage se perde
@@ -72,7 +80,10 @@ export function detectSource(
   }
   if (!host || host === ownHost) return "direto";
   if (/(^|\.)google\./.test(host)) return "google/organico";
-  if (/(^|\.)(instagram|facebook|fb|l\.facebook|lm\.facebook)\./.test(host) || host === "l.instagram.com")
+  if (
+    /(^|\.)(instagram|facebook|fb|l\.facebook|lm\.facebook)\./.test(host) ||
+    host === "l.instagram.com"
+  )
     return "meta/organico";
   return `site/${host}`;
 }
@@ -99,7 +110,7 @@ function getSource(): string {
   }
 }
 
-/** Código curto do lead (ex.: PRL-7K2Q): aparece na mensagem e nos eventos, para casar lead e venda. */
+/** Código curto do lead (ex.: PRL-7K2Q): vai nos eventos (Pixel/GA4) para deduplicar conversões. */
 export function getLeadCode(): string {
   try {
     const saved = sessionStorage.getItem(CODE_KEY);
@@ -115,12 +126,20 @@ export function getLeadCode(): string {
   }
 }
 
-/** Monta o link do WhatsApp com código do lead, origem e UTMs anexados ao texto. */
+/**
+ * Frase natural que diz ao atendente de onde o lead veio, sem códigos na conversa
+ * (o cliente final não vê UTM nem fbclid; o rastreio completo vai para Pixel/GA4).
+ */
+export function sourcePhrase(source: string): string {
+  if (source.startsWith("meta/")) return "Vi o anúncio de vocês no Instagram.";
+  if (source.startsWith("google/")) return "Encontrei vocês no Google.";
+  return "";
+}
+
+/** Monta o link do WhatsApp com a mensagem limpa (só a frase de origem, quando houver). */
 export function buildWhatsAppUrl(message = WHATSAPP_MESSAGE) {
-  const utms = getUtms();
-  const parts = [getLeadCode(), `origem=${getSource()}`];
-  Object.entries(utms).forEach(([k, v]) => parts.push(`${k}=${v}`));
-  const text = `${message}\n\n[ref: ${parts.join(" | ")}]`;
+  const phrase = sourcePhrase(getSource());
+  const text = phrase ? `${message}\n\n${phrase}` : message;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
@@ -128,7 +147,7 @@ export interface LeadExtras {
   quality?: "hot" | "warm" | "cold";
   items?: string[];
   area?: string;
-  when?: string;
+  pains?: string[];
 }
 
 /** Dispara eventos (GTM/GA4/Meta Pixel) e abre o WhatsApp. */
@@ -138,9 +157,11 @@ export function openWhatsApp(origin: string, message = WHATSAPP_MESSAGE, extras:
     content_name: origin,
     lead_code: code,
     lead_source: getSource(),
+    // UTMs completas ficam nos eventos (Pixel/GA4), não mais no texto do WhatsApp
+    ...getUtms(),
     ...(extras.quality ? { lead_quality: extras.quality } : {}),
     ...(extras.area ? { lead_area: extras.area } : {}),
-    ...(extras.when ? { lead_when: extras.when } : {}),
+    ...(extras.pains?.length ? { lead_pains: extras.pains.join(",") } : {}),
     ...(extras.items?.length ? { lead_items: extras.items.join(",") } : {}),
   };
   window.dataLayer = window.dataLayer || [];
@@ -150,13 +171,17 @@ export function openWhatsApp(origin: string, message = WHATSAPP_MESSAGE, extras:
     window.gtag("event", "generate_lead", params);
     // Conversão do Google Ads (só dispara quando o ID e o rótulo estiverem preenchidos)
     if (GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL)
-      window.gtag("event", "conversion", { send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`, transaction_id: code });
+      window.gtag("event", "conversion", {
+        send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`,
+        transaction_id: code,
+      });
   }
   if (typeof window.fbq === "function") {
     window.fbq("track", "Lead", params, { eventID: code });
     window.fbq("track", "Contact");
-    // Evento próprio: só leads com pedido claro e prazo. Dá para otimizar anúncios por ele.
-    if (extras.quality && extras.quality !== "cold") window.fbq("trackCustom", "LeadQualificado", params);
+    // Evento próprio: só leads com item e local informados. Dá para otimizar anúncios por ele.
+    if (extras.quality && extras.quality !== "cold")
+      window.fbq("trackCustom", "LeadQualificado", params);
   }
   // Navegadores embutidos (Instagram/Facebook) costumam bloquear nova aba: nesse caso abre na mesma.
   const url = buildWhatsAppUrl(message);

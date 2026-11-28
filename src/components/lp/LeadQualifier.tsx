@@ -8,7 +8,7 @@ import {
   AREA_OPTIONS,
   ITEM_OPTIONS,
   QUALIFY_EVENT,
-  WHEN_OPTIONS,
+  PAIN_OPTIONS,
   composeQualifiedMessage,
   scoreLead,
   type QualifyDetail,
@@ -23,7 +23,7 @@ export function LeadQualifier() {
   const [pending, setPending] = useState<QualifyDetail | null>(null);
   const [items, setItems] = useState<string[]>([]);
   const [area, setArea] = useState("");
-  const [when, setWhen] = useState("");
+  const [pains, setPains] = useState<string[]>([]);
 
   useEffect(() => {
     const onQualify = (e: Event) => {
@@ -44,18 +44,20 @@ export function LeadQualifier() {
 
   const send = () => {
     if (!pending) return;
-    const q = { items, area, when };
+    const q = { items, area, pains };
     openWhatsApp(pending.origin, composeQualifiedMessage(pending.message, q), {
       quality: scoreLead(q),
       items,
       area,
-      when,
+      pains,
     });
     close();
   };
 
   const toggleItem = (item: string) =>
     setItems((cur) => (cur.includes(item) ? cur.filter((i) => i !== item) : [...cur, item]));
+  const togglePain = (pain: string) =>
+    setPains((cur) => (cur.includes(pain) ? cur.filter((i) => i !== pain) : [...cur, pain]));
 
   return (
     <Dialog open={pending !== null} onOpenChange={(open) => !open && close()}>
@@ -100,15 +102,18 @@ export function LeadQualifier() {
         </fieldset>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold">Para quando?</legend>
+          <legend className="text-sm font-semibold">
+            O que mais te incomoda nele?{" "}
+            <span className="font-normal text-ice/60">(pode marcar mais de um)</span>
+          </legend>
           <div className="flex flex-wrap gap-2">
-            {WHEN_OPTIONS.map((o) => (
+            {PAIN_OPTIONS.map((o) => (
               <button
                 key={o}
                 type="button"
-                aria-pressed={when === o}
-                onClick={() => setWhen(o)}
-                className={`${chip} ${when === o ? chipOn : chipOff}`}
+                aria-pressed={pains.includes(o)}
+                onClick={() => togglePain(o)}
+                className={`${chip} ${pains.includes(o) ? chipOn : chipOff}`}
               >
                 {o}
               </button>
@@ -116,7 +121,11 @@ export function LeadQualifier() {
           </div>
         </fieldset>
 
-        <button type="button" onClick={send} className="btn-whatsapp min-h-14 w-full px-6 text-base">
+        <button
+          type="button"
+          onClick={send}
+          className="btn-whatsapp min-h-14 w-full px-6 text-base"
+        >
           <WhatsAppIcon className="h-5 w-5 shrink-0" />
           Enviar pedido no WhatsApp
         </button>

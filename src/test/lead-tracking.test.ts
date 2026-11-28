@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { buildWhatsAppUrl, detectSource, getLeadCode } from "@/lib/tracking";
+import { buildWhatsAppUrl, detectSource, getLeadCode, sourcePhrase } from "@/lib/tracking";
 import { composeQualifiedMessage, scoreLead, startLead, QUALIFY_EVENT } from "@/lib/qualification";
 
 describe("detectSource", () => {
@@ -17,35 +17,41 @@ describe("detectSource", () => {
 describe("código do lead e link do WhatsApp", () => {
   beforeEach(() => sessionStorage.clear());
 
-  it("gera um código curto estável na sessão e o coloca na mensagem", () => {
+  it("gera um código curto estável na sessão (usado só nos eventos)", () => {
     const code = getLeadCode();
     expect(code).toMatch(/^PRL-[A-Z0-9]{4}$/);
     expect(getLeadCode()).toBe(code);
-    const text = decodeURIComponent(buildWhatsAppUrl("Olá!").split("text=")[1] ?? "");
-    expect(text).toContain(`[ref: ${code} | origem=`);
   });
 
-  it("anexa as UTMs guardadas", () => {
-    sessionStorage.setItem("prolav_utms", JSON.stringify({ utm_campaign: "teste" }));
+  it("mensagem do WhatsApp sai limpa: sem código, UTM ou fbclid", () => {
+    sessionStorage.setItem("prolav_utms", JSON.stringify({ utm_campaign: "teste", fbclid: "abc" }));
+    sessionStorage.setItem("prolav_src", "meta/paid");
     const text = decodeURIComponent(buildWhatsAppUrl("Olá!").split("text=")[1] ?? "");
-    expect(text).toContain("utm_campaign=teste");
+    expect(text).toBe("Olá!\n\nVi o anúncio de vocês no Instagram.");
+    expect(text).not.toMatch(/ref:|utm_|fbclid|PRL-/);
+  });
+
+  it("traduz a origem em frase natural", () => {
+    expect(sourcePhrase("meta/paid")).toContain("Instagram");
+    expect(sourcePhrase("google/ads")).toContain("Google");
+    expect(sourcePhrase("direto")).toBe("");
   });
 });
 
 describe("qualificação", () => {
   it("classifica hot, warm e cold", () => {
     const base = { items: ["Sofá"], area: "Maceió" };
-    expect(scoreLead({ ...base, when: "Esta semana" })).toBe("hot");
-    expect(scoreLead({ ...base, when: "Próximos 15 dias" })).toBe("warm");
-    expect(scoreLead({ ...base, when: "Só pesquisando preço" })).toBe("cold");
-    expect(scoreLead({ items: [], area: "Maceió", when: "Esta semana" })).toBe("cold");
+    expect(scoreLead({ ...base, pains: ["Manchas"] })).toBe("hot");
+    expect(scoreLead({ ...base, pains: [] })).toBe("warm");
+    expect(scoreLead({ items: [], area: "Maceió", pains: ["Manchas"] })).toBe("cold");
+    expect(scoreLead({ items: ["Sofá"], area: "", pains: [] })).toBe("cold");
   });
 
   it("compõe a mensagem com o pedido resumido", () => {
-    const msg = composeQualifiedMessage("Olá, PROLAV!", { items: ["Sofá", "Colchão"], area: "Maceió", when: "Esta semana" });
+    const msg = composeQualifiedMessage("Olá, PROLAV!", { items: ["Sofá", "Colchão"], area: "Maceió", pains: ["Manchas", "Urina (pet ou criança)"] });
     expect(msg).toContain("Sofá, Colchão");
     expect(msg).toContain("Local: Maceió");
-    expect(msg).toContain("Prazo: Esta semana");
+    expect(msg).toContain("O que mais incomoda: Manchas, Urina (pet ou criança)");
   });
 
   it("sem o modal na página, o clique cai direto no WhatsApp", () => {
