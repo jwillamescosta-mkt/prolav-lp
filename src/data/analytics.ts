@@ -12,3 +12,6 @@ export const CLARITY_ID = "";
 export const GOOGLE_ADS_ID = "";
 /** Rótulo da ação de conversão "Lead WhatsApp" (parte depois da barra em AW-XXXXXXXXXX/ROTULO). */
 export const GOOGLE_ADS_LEAD_LABEL = "";
+
+/** Meta Pixel da PROLAV. Só é carregado depois que o visitante aceita os cookies de medição. */
+export const META_PIXEL_ID = "1689320312832205";

@@ -50,6 +50,9 @@ export function ClosingSection() {
             <a href={CLOSING.instagram.url} target="_blank" rel="noopener noreferrer" className="link-arrow self-start text-ice">
               Instagram {CLOSING.instagram.handle}
             </a>
+            <a href="/privacidade" className="link-arrow self-start text-ice">
+              Política de Privacidade
+            </a>
           </div>
         </footer>
       </section>
