@@ -79,6 +79,9 @@ export function LpClosing() {
           >
             Instagram {CLOSING.instagram.handle}
           </a>
+          <a href="/privacidade" className="link-arrow self-start text-ice">
+            Política de Privacidade
+          </a>
         </div>
       </footer>
     </section>
