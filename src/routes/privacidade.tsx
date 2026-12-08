@@ -1,4 +1,4 @@
-// Política de Privacidade (LGPD). Campos [A CONFIRMAR] devem ser preenchidos pelo responsável antes de publicar.
+// Política de Privacidade (LGPD). Dados do controlador confirmados pelo cliente em 08/12/2026.
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_URL } from "@/data/lp";
 import { reopenConsent } from "@/lib/consent";
@@ -15,23 +15,24 @@ export const Route = createFileRoute("/privacidade")({
   component: PrivacyPage,
 });
 
-const PENDENTE = (campo: string) => <mark className="rounded bg-yellow-200 px-1 text-black">[A CONFIRMAR: {campo}]</mark>;
-
 function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12 text-foreground">
+    <main className="mx-auto max-w-3xl px-5 py-12 text-[color:var(--ice)]">
       <a href="/orcamento" className="text-sm underline underline-offset-4">← Voltar</a>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">Política de Privacidade</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Última atualização: 02/12/2026 (rascunho para revisão)</p>
+      <p className="mt-2 text-sm opacity-70">Última atualização: 08/12/2026</p>
 
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-semibold">Quem somos</h2>
         <p>
-          A PROLAV faz higienização e blindagem de estofados em domicílio em Maceió e região. Controlador dos dados:{" "}
-          {PENDENTE("razão social")}, CNPJ {PENDENTE("CNPJ")}, {PENDENTE("endereço ou cidade/UF")}.
+          A PROLAV faz higienização e blindagem de estofados em domicílio em Maceió e região. Controlador dos dados:
+          65.861.073 REGINA CLEMENTE SILVA (PROLAV), CNPJ 65.861.073/0001-13, Maceió/AL.
         </p>
         <p>
-          Contato sobre privacidade (encarregado): {PENDENTE("nome e e-mail de contato")}.
+          Contato sobre privacidade:{" "}
+          <a href="mailto:prolavhigienizacaoestetica@gmail.com" className="underline underline-offset-4">
+            prolavhigienizacaoestetica@gmail.com
+          </a>.
         </p>
       </section>
 
@@ -63,7 +64,7 @@ function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-6">
           <li>Responder seu pedido de orçamento e prestar o serviço: execução de contrato ou procedimentos preliminares (LGPD, art. 7º, V).</li>
           <li>Medir anúncios e melhorar o site: seu consentimento (art. 7º, I), que você pode recusar ou retirar a qualquer momento.</li>
-          <li>Guardar a origem do contato e a escolha de cookies: legítimo interesse, limitado ao necessário (art. 7º, IX). {PENDENTE("confirmar base legal com assessoria jurídica")}</li>
+          <li>Guardar a origem do contato e a escolha de cookies: legítimo interesse, limitado ao necessário (art. 7º, IX).</li>
         </ul>
       </section>
 
@@ -79,8 +80,9 @@ function PrivacyPage() {
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-semibold">Por quanto tempo guardamos</h2>
         <p>
-          A origem do acesso fica no navegador por até 30 dias. Conversas de orçamento ficam conosco pelo tempo necessário
-          para atender você e cumprir obrigações legais: {PENDENTE("prazo de retenção das conversas")}.
+          A origem do acesso fica no navegador por até 30 dias. Dados de clientes e conversas de orçamento (como nome,
+          telefone e endereço) ficam conosco por até 2 anos depois do último contato ou serviço. Você pode pedir a exclusão
+          antes disso. Notas, recibos e o que a lei obriga a guardar ficam pelo prazo exigido.
         </p>
       </section>
 
@@ -99,7 +101,7 @@ function PrivacyPage() {
         <button
           type="button"
           onClick={reopenConsent}
-          className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-white/10"
         >
           Gerenciar cookies
         </button>
