@@ -17,10 +17,10 @@ export const Route = createFileRoute("/privacidade")({
 
 function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12 text-foreground">
+    <main className="mx-auto max-w-3xl px-5 py-12 text-[color:var(--ice)]">
       <a href="/orcamento" className="text-sm underline underline-offset-4">← Voltar</a>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">Política de Privacidade</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Última atualização: 08/12/2026</p>
+      <p className="mt-2 text-sm opacity-70">Última atualização: 08/12/2026</p>
 
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-semibold">Quem somos</h2>
@@ -101,7 +101,7 @@ function PrivacyPage() {
         <button
           type="button"
           onClick={reopenConsent}
-          className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-white/10"
         >
           Gerenciar cookies
         </button>
