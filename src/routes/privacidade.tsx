@@ -22,7 +22,7 @@ function PrivacyPage() {
     <main className="mx-auto max-w-3xl px-5 py-12 text-foreground">
       <a href="/orcamento" className="text-sm underline underline-offset-4">← Voltar</a>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">Política de Privacidade</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Última atualização: 02/12/2026 (rascunho para revisão)</p>
+      <p className="mt-2 text-sm text-muted-foreground">Última atualização: 08/12/2026 (rascunho para revisão)</p>
 
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-semibold">Quem somos</h2>
@@ -79,8 +79,9 @@ function PrivacyPage() {
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-semibold">Por quanto tempo guardamos</h2>
         <p>
-          A origem do acesso fica no navegador por até 30 dias. Conversas de orçamento ficam conosco pelo tempo necessário
-          para atender você e cumprir obrigações legais: {PENDENTE("prazo de retenção das conversas")}.
+          A origem do acesso fica no navegador por até 30 dias. Dados de clientes e conversas de orçamento (como nome,
+          telefone e endereço) ficam conosco por até 2 anos depois do último contato ou serviço. Você pode pedir a exclusão
+          antes disso. Notas, recibos e o que a lei obriga a guardar ficam pelo prazo exigido.
         </p>
       </section>
 
