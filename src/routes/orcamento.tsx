@@ -1,15 +1,15 @@
 // Landing de conversão para tráfego pago (Meta e Google Ads).
-// Curta e direta: hero com vídeo real + CTA → resultados → serviços → dúvidas e CTA final.
+// Curta e direta: hero com vídeo real + CTA → quem é a PROLAV → resultados → serviços → dúvidas e CTA final.
 // A página institucional continua em "/".
 import { createFileRoute } from "@tanstack/react-router";
 import { LpHeader } from "@/components/lp/LpHeader";
 import { LpHero } from "@/components/lp/LpHero";
+import { LpTrust } from "@/components/lp/LpTrust";
 import { LpResults } from "@/components/lp/LpResults";
 import { LpServices } from "@/components/lp/LpServices";
 import { LpClosing } from "@/components/lp/LpClosing";
 import { LeadQualifier } from "@/components/lp/LeadQualifier";
-import { InterviewSection } from "@/components/prolav/InterviewSection";
-import { SITE_URL, LP_CLOSING } from "@/data/lp";
+import { SITE_URL, LP_FAQ } from "@/data/lp";
 import { CLOSING } from "@/data/closing";
 import { WHATSAPP_NUMBER } from "@/data/content";
 // Fontes do título (LCP): pré-carregadas para o H1 não esperar o CSS descobrir o arquivo.
@@ -72,7 +72,10 @@ export const Route = createFileRoute("/orcamento")({
               areaServed: [
                 { "@type": "City", name: "Maceió" },
                 { "@type": "AdministrativeArea", name: "Alagoas" },
-                ...CLOSING.areas.map((name) => ({ "@type": "Place", name: `${name}, Maceió - AL` })),
+                ...CLOSING.areas.map((name) => ({
+                  "@type": "Place",
+                  name: `${name}, Maceió - AL`,
+                })),
               ],
               address: {
                 "@type": "PostalAddress",
@@ -102,19 +105,21 @@ export const Route = createFileRoute("/orcamento")({
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "PROLAV", item: `${SITE_URL}/` },
-                { "@type": "ListItem", position: 2, name: "Orçamento", item: `${SITE_URL}/orcamento` },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Orçamento",
+                  item: `${SITE_URL}/orcamento`,
+                },
               ],
             },
             {
               "@type": "FAQPage",
-              mainEntity: LP_CLOSING.faqPick
-                .map((i) => CLOSING.faq[i])
-                .filter((f): f is (typeof CLOSING.faq)[number] => Boolean(f))
-                .map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
+              mainEntity: LP_FAQ.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
             },
           ],
         }),
@@ -159,10 +164,10 @@ function Orcamento() {
       <LpHeader />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <LpHero />
+        {/* Confiança antes das perguntas: quem é a PROLAV */}
+        <LpTrust />
         <LpResults />
         <LpServices />
-        {/* Autoridade de imprensa logo antes das dúvidas e do CTA final */}
-        <InterviewSection />
         <LpClosing />
       </main>
       <LeadQualifier />

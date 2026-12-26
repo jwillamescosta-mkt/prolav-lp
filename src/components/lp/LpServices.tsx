@@ -1,8 +1,9 @@
-// Terceira dobra: serviços + "como funciona" em 3 passos (os números já estão na hero). Cada serviço abre o WhatsApp com a mensagem
+// Quarta dobra: serviços + "como funciona" em 3 passos. Cada serviço abre as perguntas com a mensagem
 // do próprio serviço (o atendimento já sabe o que o lead quer, e a origem fica rastreada).
 import { ArrowRight } from "lucide-react";
 import { LP_SERVICES, LP_STEPS } from "@/data/lp";
 import { openWhatsApp } from "@/lib/tracking";
+import { startLead } from "@/lib/qualification";
 
 export function LpServices() {
   return (
@@ -30,7 +31,7 @@ export function LpServices() {
               <h3 className="mt-3 text-2xl font-semibold">{s.title}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-ink/75">{s.text}</p>
               <button
-                onClick={() => openWhatsApp(`lp-servico-${s.key}`, s.message)}
+                onClick={() => startLead(`lp-servico-${s.key}`, s.message, openWhatsApp, s.preset)}
                 className="link-arrow mt-6 min-h-11 self-start text-ink"
               >
                 {LP_SERVICES.cta}

@@ -1,4 +1,4 @@
-// Segunda dobra: antes e depois em fotos reais.
+// Terceira dobra: antes e depois em fotos reais.
 // Mobile first: carrossel com deslize lateral (scroll-snap), um card por vez com ~86% da largura;
 // no desktop, grade de 3 colunas. Cada card troca entre Antes / (Durante) / Depois no mesmo quadro.
 // As fotos de cada par não têm o mesmo enquadramento, por isso a troca é por botão (crossfade),
@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BEFORE_AFTER, LP_HERO, LP_RESULTS, LP_VIDEOS, type BeforeAfterCase } from "@/data/lp";
 import { openWhatsApp } from "@/lib/tracking";
+import { startLead } from "@/lib/qualification";
 import { WhatsAppIcon } from "@/components/prolav/WhatsAppIcon";
 import { ViewportVideo } from "@/components/prolav/ViewportVideo";
 import { Rail } from "./Rail";
@@ -182,7 +183,7 @@ export function LpResults() {
 
         <div className="mt-10 border-t border-ice/15 pt-8 lg:mt-14">
           <button
-            onClick={() => openWhatsApp("lp-resultados", LP_HERO.ctaMessage)}
+            onClick={() => startLead("lp-resultados", LP_HERO.ctaMessage, openWhatsApp)}
             className="btn-whatsapp min-h-14 w-full px-6 text-base sm:w-auto"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />

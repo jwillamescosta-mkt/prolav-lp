@@ -148,6 +148,7 @@ export interface LeadExtras {
   items?: string[];
   area?: string;
   pains?: string[];
+  timing?: string;
 }
 
 /** Dispara eventos (GTM/GA4/Meta Pixel) e abre o WhatsApp. */
@@ -161,6 +162,7 @@ export function openWhatsApp(origin: string, message = WHATSAPP_MESSAGE, extras:
     ...getUtms(),
     ...(extras.quality ? { lead_quality: extras.quality } : {}),
     ...(extras.area ? { lead_area: extras.area } : {}),
+    ...(extras.timing ? { lead_timing: extras.timing } : {}),
     ...(extras.pains?.length ? { lead_pains: extras.pains.join(",") } : {}),
     ...(extras.items?.length ? { lead_items: extras.items.join(",") } : {}),
   };
@@ -179,7 +181,7 @@ export function openWhatsApp(origin: string, message = WHATSAPP_MESSAGE, extras:
   if (typeof window.fbq === "function") {
     window.fbq("track", "Lead", params, { eventID: code });
     window.fbq("track", "Contact");
-    // Evento próprio: só leads com item e local informados. Dá para otimizar anúncios por ele.
+    // Evento próprio: só quem respondeu tudo e não está só pesquisando. Dá para otimizar anúncios por ele.
     if (extras.quality && extras.quality !== "cold")
       window.fbq("trackCustom", "LeadQualificado", params);
   }

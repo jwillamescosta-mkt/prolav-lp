@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { buildWhatsAppUrl, detectSource, getLeadCode, sourcePhrase } from "@/lib/tracking";
-import { composeQualifiedMessage, scoreLead, startLead, QUALIFY_EVENT } from "@/lib/qualification";
+import {
+  EMPTY_QUALIFICATION, JUST_RESEARCHING, OTHER_CITY, QUALIFY_EVENT, STEP_DONE,
+  composeQualifiedMessage, isComplete, scoreLead, startLead, type Qualification,
+} from "@/lib/qualification";
 
 describe("detectSource", () => {
   it("prioriza UTM, depois cliques de anúncio, depois o site de origem", () => {
@@ -39,19 +42,30 @@ describe("código do lead e link do WhatsApp", () => {
 });
 
 describe("qualificação", () => {
-  it("classifica hot, warm e cold", () => {
-    const base = { items: ["Sofá"], area: "Maceió" };
-    expect(scoreLead({ ...base, pains: ["Manchas"] })).toBe("hot");
-    expect(scoreLead({ ...base, pains: [] })).toBe("warm");
-    expect(scoreLead({ items: [], area: "Maceió", pains: ["Manchas"] })).toBe("cold");
-    expect(scoreLead({ items: ["Sofá"], area: "", pains: [] })).toBe("cold");
+  const full: Qualification = { items: ["Sofá", "Colchão"], quantity: "2 peças", area: "Jatiúca", areaDetail: "", pains: ["Manchas"], timing: "Nesta semana" };
+
+  it("classifica pelo prazo e só com tudo respondido", () => {
+    expect(scoreLead(full)).toBe("hot");
+    expect(scoreLead({ ...full, timing: "Mais para a frente" })).toBe("warm");
+    expect(scoreLead({ ...full, timing: JUST_RESEARCHING })).toBe("cold");
+    expect(scoreLead({ ...full, items: [] })).toBe("cold");
+    expect(scoreLead({ ...full, area: "" })).toBe("cold");
+    expect(scoreLead({ ...full, pains: [] })).toBe("cold");
   });
 
-  it("compõe a mensagem com o pedido resumido", () => {
-    const msg = composeQualifiedMessage("Olá, PROLAV!", { items: ["Sofá", "Colchão"], area: "Maceió", pains: ["Manchas", "Urina (pet ou criança)"] });
-    expect(msg).toContain("Sofá, Colchão");
-    expect(msg).toContain("Local: Maceió");
-    expect(msg).toContain("O que mais incomoda: Manchas, Urina (pet ou criança)");
+  it("nenhuma etapa avança em branco, e \"Outro...\" exige o nome do lugar", () => {
+    STEP_DONE.forEach((done) => expect(done(EMPTY_QUALIFICATION)).toBe(false));
+    STEP_DONE.forEach((done) => expect(done(full)).toBe(true));
+    expect(isComplete({ ...full, quantity: "" })).toBe(false);
+    expect(isComplete({ ...full, area: OTHER_CITY })).toBe(false);
+    expect(isComplete({ ...full, area: OTHER_CITY, areaDetail: "Barra de São Miguel" })).toBe(true);
+  });
+
+  it("compõe a mensagem com as quatro respostas", () => {
+    expect(composeQualifiedMessage("Olá, PROLAV!", full)).toBe(
+      "Olá, PROLAV!\n• Quero cuidar de: Sofá, Colchão (2 peças)\n• Local: Jatiúca\n• O que mais incomoda: Manchas\n• Para quando: Nesta semana",
+    );
+    expect(composeQualifiedMessage("Olá", { ...full, area: OTHER_CITY, areaDetail: " Penedo " })).toContain("• Local: Penedo\n");
   });
 
   it("sem o modal na página, o clique cai direto no WhatsApp", () => {

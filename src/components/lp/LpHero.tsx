@@ -58,7 +58,7 @@ export function LpHero() {
       </div>
 
       <a
-        href="#resultados"
+        href="#quem-somos"
         className="label-mono absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-ice/75 transition-colors hover:text-ice sm:flex"
       >
         {LP_HERO.scrollCue}

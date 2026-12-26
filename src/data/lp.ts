@@ -2,6 +2,9 @@
 // Página curta: o lead resolve na primeira dobra; quem rola encontra prova, resultados e serviços.
 // Fatos e números vêm do playbook da PROLAV — altere aqui, não nos componentes.
 
+import { CLOSING } from "./closing";
+import type { LeadPreset } from "@/lib/qualification";
+
 /** Endereço público do site (usado na imagem de compartilhamento). Troque se mudar de domínio. */
 export const SITE_URL = "https://prolav-lp.lovable.app";
 
@@ -13,9 +16,10 @@ export const LP_HERO = {
   subtitle: "Sofás, colchões e cadeiras limpos, higienizados e blindados, sem sair de casa.",
   cta: "Pedir orçamento no WhatsApp",
   ctaMessage: "Olá, PROLAV! Quero um orçamento. Vou enviar uma foto do meu estofado.",
-  ctaHint: "Envie uma foto do estofado e receba o valor.",
-  proofs: ["5 anos de experiência", "+500 estofados higienizados"],
-  scrollCue: "Veja resultados reais",
+  ctaHint: "São 4 perguntas rápidas. Seu pedido já chega pronto no WhatsApp.",
+  /** Só o que o cliente confirmou para anúncio. "5 anos" e "+500" voltam quando ele confirmar. */
+  proofs: ["Produtos seguros para crianças e pets", "Certificado do serviço"],
+  scrollCue: "Conheça a PROLAV",
   /** Vídeo real de fundo: vertical 9:16 no celular, recorte 16:9 do mesmo clipe no desktop. */
   video: {
     src: "/media/hero-lp.mp4",
@@ -23,6 +27,49 @@ export const LP_HERO = {
     desktopSrc: "/media/hero-lp-desktop.mp4",
     desktopPoster: "/media/hero-lp-desktop.webp",
     label: "Técnicos uniformizados da PROLAV higienizando um sofá retrátil em apartamento",
+  },
+};
+
+/** Segunda dobra: quem é a PROLAV. Só entram garantias confirmadas pelo cliente. */
+export const LP_TRUST = {
+  kicker: "Quem vai cuidar do seu estofado",
+  title: "Antes do orçamento,",
+  titleEmphasis: "conheça o Handerson e a Ruana.",
+  caption:
+    "Handerson Lima e Ruana Clemente, sócios da PROLAV, no TH Entrevista, do portal Tribuna Hoje (13 de novembro de 2026).",
+  assurances: [
+    "Produtos seguros para crianças e pets",
+    "Blindagem não inflamável, com 1 ano de garantia",
+    "Certificado do serviço",
+    "Pagamento também no cartão de crédito",
+  ],
+  reviewsTitle: "O que os clientes dizem no Google",
+};
+
+export type GoogleReview = { text: string; name: string; date: string };
+
+/**
+ * Avaliações do Perfil da Empresa no Google, copiadas sem alterar o texto.
+ * Vazio = o bloco não aparece. Nunca preencher com exemplo ou texto inventado.
+ */
+export const GOOGLE_REVIEWS: GoogleReview[] = [];
+
+/** Textos das 4 perguntas antes do WhatsApp (opções e regras em src/lib/qualification.ts). */
+export const LP_QUALIFIER = {
+  steps: [
+    { title: "O que você quer cuidar?", hint: "Pode marcar mais de um." },
+    { title: "Qual é o seu bairro?", hint: "A agenda é montada por região." },
+    { title: "O que mais incomoda?", hint: "Pode marcar mais de um." },
+    { title: "Para quando você precisa?", hint: "Última pergunta." },
+  ],
+  next: "Continuar",
+  send: "Enviar pedido no WhatsApp",
+  research: {
+    title: "Sem pressa. Conheça a PROLAV primeiro.",
+    text: "Veja como a equipe trabalha e o resultado em estofados reais. Quando decidir, é só voltar aqui.",
+    interview: "Ver a entrevista dos sócios",
+    results: "Ver antes e depois",
+    talk: "Prefiro falar com a equipe agora",
   },
 };
 
@@ -39,7 +86,11 @@ export const LP_RESULTS = {
 export const LP_STEPS = {
   kicker: "Como funciona",
   items: [
-    { n: "01", title: "Mande uma foto", text: "Pelo WhatsApp, do estofado que você quer tratar." },
+    {
+      n: "01",
+      title: "Conte o que precisa",
+      text: "Quatro perguntas rápidas. Depois, no WhatsApp, você manda uma foto do estofado.",
+    },
     {
       n: "02",
       title: "Receba o valor",
@@ -227,7 +278,15 @@ export const BEFORE_AFTER: BeforeAfterCase[] = [
   },
 ];
 
-export type LpService = { key: string; title: string; text: string; tag: string; message: string };
+export type LpService = {
+  key: string;
+  title: string;
+  text: string;
+  tag: string;
+  message: string;
+  /** Respostas já marcadas nas perguntas quando a pessoa vem deste serviço. */
+  preset?: LeadPreset;
+};
 
 export const LP_SERVICES = {
   kicker: "Serviços",
@@ -241,6 +300,7 @@ export const LP_SERVICES = {
       text: "Extração profunda que remove manchas e odores sem encharcar. O tecido é avaliado e testado antes de começar.",
       tag: "Linho · suede · veludo · couro",
       message: "Olá, PROLAV! Quero orçamento de higienização de sofá/poltrona.",
+      preset: { items: ["Sofá"] },
     },
     {
       key: "blindagem",
@@ -248,13 +308,15 @@ export const LP_SERVICES = {
       text: "Resina à base d'água que faz café, vinho e suco virarem gota na superfície. Não inflamável e sem alterar cor nem toque.",
       tag: "Proteção contra líquidos e manchas",
       message: "Olá, PROLAV! Quero orçamento de blindagem do meu estofado.",
+      preset: { pains: ["Quero proteger (impermeabilizar)"] },
     },
     {
       key: "colchao",
       title: "Colchões",
-      text: "Sanitização com produtos hipoalergênicos e biodegradáveis no lugar onde a família passa a noite.",
+      text: "Higienização profunda, com produtos seguros para crianças e pets, no lugar onde a família passa a noite.",
       tag: "Solteiro · casal · queen · king",
       message: "Olá, PROLAV! Quero orçamento de higienização de colchão.",
+      preset: { items: ["Colchão"] },
     },
     {
       key: "tapetes",
@@ -271,14 +333,26 @@ export const LP_CLOSING = {
   kicker: "Dúvidas rápidas",
   /** Índices das perguntas de CLOSING.faq mostradas aqui (as mais decisivas para fechar). */
   faqPick: [7, 2, 0, 3, 6, 8],
+  /** Respostas próprias desta página (índice de CLOSING.faq), só com o que o cliente confirmou. */
+  faqOverrides: {
+    3: {
+      q: "Os produtos são seguros para crianças e pets?",
+      a: "Sim. Os produtos usados pela PROLAV são seguros para crianças e pets.",
+    },
+  } as Record<number, { q: string; a: string }>,
   finalTitle: "Comece com uma foto.",
   finalText: "A agenda é montada por região. Quanto antes você chamar, mais perto fica a sua data.",
   cta: "Enviar foto no WhatsApp",
   ctaMessage: "Olá, PROLAV! Quero um orçamento. Vou enviar uma foto do meu estofado.",
-  microproof: "Grátis e sem compromisso · Resposta em minutos · Técnicos uniformizados",
+  microproof: "Grátis e sem compromisso · Técnicos uniformizados",
   /** Bloco "Onde atendemos" (SEO local). Bairros vêm de CLOSING.areas. */
   areaTitle: "Onde atendemos",
   areaText:
     "Higienização e blindagem de estofados em domicílio em Maceió e em todo o estado de Alagoas, por agendamento e rota. Em Maceió, atendemos bairros como Ponta Verde, Pajuçara e Jatiúca, e região.",
   homeLinkLabel: "Conheça a PROLAV",
 };
+
+/** Dúvidas da /orcamento: mesma lista na tela e nos dados estruturados. */
+export const LP_FAQ = LP_CLOSING.faqPick
+  .map((i) => LP_CLOSING.faqOverrides[i] ?? CLOSING.faq[i])
+  .filter((f): f is { q: string; a: string } => Boolean(f));
