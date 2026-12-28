@@ -7,6 +7,7 @@ import {
   PESQUISANDO,
   TELA_PRONTA,
   alternaMovel,
+  cenaDaRolagem,
   lerCaso,
   localParaMedicao,
   mensagemDoPedido,
@@ -93,6 +94,21 @@ describe("medição do caminho", () => {
       caminho: "sujeira",
       como: "toque",
     });
+  });
+});
+
+describe("cena das fibras", () => {
+  it("vai do começo ao fim e passa por todas as frases", () => {
+    for (const k of CASO_KEYS) {
+      const frases = new Set<number>();
+      for (let t = 0; t <= 1; t += 0.01) frases.add(cenaDaRolagem(k, t).frase);
+      expect([...frases]).toEqual(CASOS[k].fibra.frases.map((_, n) => n));
+      expect(cenaDaRolagem(k, 1).p).toBe(1);
+    }
+  });
+  it("na proteção, a queda se repete com o tecido protegido", () => {
+    expect(cenaDaRolagem("protecao", 0.46)).toEqual({ p: 1, protegido: false, frase: 0 });
+    expect(cenaDaRolagem("protecao", 0.5)).toEqual({ p: 0, protegido: true, frase: 1 });
   });
 });
 

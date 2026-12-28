@@ -69,7 +69,7 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
     nome: "Sujeira e cheiro",
     resposta: "Sujo ou com cheiro",
     abertura: {
-      titulo: "neste sofá",
+      titulo: "neste sofá.",
       apoio: "limpam e protegem o seu na sua casa, em Maceió e todo Alagoas.",
       foto: {
         antes: "/media/conheca/dedo-sofa-antes.webp",
@@ -130,7 +130,7 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
     nome: "Mancha",
     resposta: "Com mancha",
     abertura: {
-      titulo: "nesta mancha",
+      titulo: "nesta mancha.",
       apoio: "cuidam do seu na sua casa, em Maceió e todo Alagoas.",
       foto: {
         antes: "/media/conheca/dedo-colchao-antes.webp",

@@ -8,7 +8,6 @@ import { CONSENT_EVENT, reopenConsent } from "@/lib/consent";
 import {
   CASO_KEYS,
   enviaCaminhoAosPixels,
-  ordemDasTelas,
   registraCaminho,
   registraEtapa,
   type Caso,
@@ -20,8 +19,6 @@ import { Etapas } from "./Etapas";
 import { Fibras } from "./Fibras";
 import logo from "./logo-claro.svg";
 import { Perguntas } from "./Perguntas";
-
-const TELAS = ["servico", "tecido", "quem", "pedido"];
 
 const leva = (id: string) => document.getElementById(id)?.scrollIntoView();
 
@@ -73,6 +70,7 @@ export function Conheca({ caso, aoEscolher }: Props) {
         <img src={logo} alt="PROLAV Higienização e Estética" width={2115} height={588} />
         <button
           type="button"
+          className="cnh-falar"
           onClick={() =>
             openWhatsApp(
               `conheca-pressa-${caso ?? "geral"}`,
@@ -82,6 +80,9 @@ export function Conheca({ caso, aoEscolher }: Props) {
         >
           <WhatsAppIcon />
           {ABERTURA.direto}
+        </button>
+        <button type="button" className="cnh-verde" onClick={() => leva("pedido")}>
+          {PEDIDO.barra}
         </button>
       </header>
       <main id="conteudo" tabIndex={-1}>
@@ -137,26 +138,23 @@ export function Conheca({ caso, aoEscolher }: Props) {
           </div>
         </section>
 
-        <div id="servico">
-          <nav className="cnh-abas" aria-label="Trocar de assunto">
-            {CASO_KEYS.map((k) => (
-              <a
-                key={k}
-                href={`?caso=${k}`}
-                aria-current={k === visto ? "true" : undefined}
-                onClick={escolhe(k)}
-              >
-                {CASOS[k].nome}
-              </a>
-            ))}
-          </nav>
-          <section className="cnh-tela">
-            <Etapas key={visto} servico={conteudo.servico} />
-          </section>
-        </div>
-        <section className="cnh-tela cnh-escuro" id="tecido">
-          <Fibras key={visto} caso={visto} fibra={conteudo.fibra} />
+        <section className="cnh-servico" id="servico">
+          <Etapas key={visto} servico={conteudo.servico}>
+            <nav className="cnh-abas" aria-label="Trocar de assunto">
+              {CASO_KEYS.map((k) => (
+                <a
+                  key={k}
+                  href={`?caso=${k}`}
+                  aria-current={k === visto ? "true" : undefined}
+                  onClick={escolhe(k)}
+                >
+                  {CASOS[k].nome}
+                </a>
+              ))}
+            </nav>
+          </Etapas>
         </section>
+        <Fibras key={visto} caso={visto} fibra={conteudo.fibra} />
         <Quem protecao={visto === "protecao"} />
         <section className="cnh-pedido" id="pedido" aria-labelledby="cnh-pedir">
           <div>
@@ -165,7 +163,7 @@ export function Conheca({ caso, aoEscolher }: Props) {
           </div>
           <Perguntas caso={caso} />
         </section>
-        <Barra perguntas={ordemDasTelas(caso).length} />
+        <Barra />
       </main>
       <footer className="cnh-rodape">
         <p>PROLAV Higienização e Estética. Maceió e todo Alagoas.</p>
@@ -184,8 +182,9 @@ function Quem({ protecao }: { protecao: boolean }) {
   const [tocando, setTocando] = useState(false);
   const garantias = protecao ? [...DONOS.garantiasProtecao, ...DONOS.garantias] : DONOS.garantias;
   return (
-    <section className="cnh-tela" id="quem">
-      <div className="cnh-meio cnh-donos">
+    <section className="cnh-quem" id="quem">
+      <h2>{DONOS.titulo}</h2>
+      <div className="cnh-donos cnh-midia">
         {tocando ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${INTERVIEW.youtubeId}?autoplay=1&rel=0&playsinline=1`}
@@ -197,18 +196,12 @@ function Quem({ protecao }: { protecao: boolean }) {
           <img src={DONOS.foto} alt={DONOS.alt} loading="lazy" decoding="async" />
         )}
       </div>
-      <div className="cnh-texto">
-        <h2>{DONOS.titulo}</h2>
+      <div className="cnh-fala">
         <p className="cnh-frase">{DONOS.texto}</p>
         <blockquote>
           <p>“{DONOS.fala}”</p>
           <cite>{DONOS.falaDe}</cite>
         </blockquote>
-        <ul className="cnh-certo">
-          {garantias.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
         {!tocando && (
           <button
             type="button"
@@ -223,24 +216,24 @@ function Quem({ protecao }: { protecao: boolean }) {
           </button>
         )}
       </div>
+      <ul className="cnh-certo">
+        {garantias.map((g) => (
+          <li key={g}>{g}</li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-/** Fica sempre no mesmo lugar: descer para a próxima parte ou pedir a avaliação. */
-function Barra({ perguntas }: { perguntas: number }) {
-  const [atual, setAtual] = useState(-1);
+/** No celular, o pedido fica sempre ao alcance do polegar. No computador, ele mora no topo. */
+function Barra() {
+  const [fora, setFora] = useState(true);
   useEffect(() => {
     let quadro = 0;
     const mede = () => {
       quadro = 0;
-      const meio = window.innerHeight * 0.55;
-      let n = -1;
-      TELAS.forEach((id, k) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top < meio) n = k;
-      });
-      setAtual(n);
+      const y = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+      setFora(y("servico") > window.innerHeight * 0.6 || y("pedido") < window.innerHeight * 0.8);
     };
     const pede = () => {
       quadro ||= requestAnimationFrame(mede);
@@ -254,22 +247,11 @@ function Barra({ perguntas }: { perguntas: number }) {
       window.removeEventListener("resize", pede);
     };
   }, []);
-  const fora = atual < 0 || atual === TELAS.length - 1;
   return (
     <div className="cnh-barra" data-fora={fora || undefined} inert={fora}>
-      <button type="button" aria-label="Próxima parte" onClick={() => leva(TELAS[atual + 1]!)}>
-        <Seta />
-      </button>
       <button type="button" className="cnh-verde" onClick={() => leva("pedido")}>
         {PEDIDO.barra}
-        <small>{perguntas} perguntas e o WhatsApp abre</small>
       </button>
     </div>
   );
 }
-
-const Seta = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="m5 9 7 7 7-7" />
-  </svg>
-);

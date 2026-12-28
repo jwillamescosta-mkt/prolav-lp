@@ -137,3 +137,18 @@ export function registraEtapa(etapa: string) {
   if (typeof window.fbq === "function") window.fbq("trackCustom", "EtapaConheca", { etapa });
   if (typeof window.gtag === "function") window.gtag("event", "etapa_conheca", { etapa });
 }
+
+/**
+ * Cena das fibras em cada ponto da rolagem (t de 0 a 1). Na proteção, a primeira metade mostra o
+ * tecido sem proteção e a segunda repete a queda com proteção. As pontas ficam paradas para dar
+ * tempo de ler.
+ */
+export function cenaDaRolagem(caso: Caso, t: number) {
+  const entre = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  if (caso === "protecao") {
+    const protegido = t >= 0.5;
+    return { p: protegido ? entre(0.5, 0.92) : entre(0.02, 0.44), protegido, frase: +protegido };
+  }
+  const p = 0.12 + 0.88 * entre(0.02, 0.92);
+  return { p, protegido: false, frase: p < 0.36 ? 0 : p < 0.74 ? 1 : 2 };
+}

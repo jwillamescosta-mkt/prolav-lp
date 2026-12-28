@@ -82,7 +82,7 @@ export function Perguntas({ caso }: { caso: Caso | undefined }) {
     if (!andou.current) return;
     titulo.current?.focus({ preventScroll: true });
     const topo = caixa.current?.getBoundingClientRect().top ?? 0;
-    if (topo < 56 || topo > window.innerHeight * 0.4)
+    if (topo < 64 || topo > window.innerHeight * 0.4)
       caixa.current?.scrollIntoView({ block: "start" });
   }, [passo]);
 
@@ -252,12 +252,10 @@ export function Perguntas({ caso }: { caso: Caso | undefined }) {
         </a>
       )}
       <div className="cnh-pe">
-        {passo > 0 ? (
+        {passo > 0 && (
           <button type="button" className="cnh-fio" onClick={() => vai(passo - 1)}>
             Voltar
           </button>
-        ) : (
-          <span />
         )}
         {!(fim && completo) && (
           <button
