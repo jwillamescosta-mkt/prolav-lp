@@ -233,6 +233,7 @@ export function Perguntas({ caso }: { caso: Caso | undefined }) {
           />
           {url && (
             <div className="cnh-previa">
+              <p className="cnh-frase">{PEDIDO.fotos}</p>
               <p>{PEDIDO.previa}</p>
               <pre>{new URL(url).searchParams.get("text")}</pre>
             </div>

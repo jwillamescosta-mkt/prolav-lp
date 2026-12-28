@@ -159,7 +159,7 @@ export function Conheca({ caso, aoEscolher }: Props) {
         <section className="cnh-pedido" id="pedido" aria-labelledby="cnh-pedir">
           <div>
             <h2 id="cnh-pedir">{PEDIDO.titulo}</h2>
-            <p>{conteudo.avaliacao}</p>
+            <p>{conteudo.explicacao}</p>
           </div>
           <Perguntas caso={caso} />
         </section>

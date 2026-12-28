@@ -98,11 +98,12 @@ export const alterna = (lista: string[], valor: string) =>
 export function mensagemDoPedido(p: Pedido): string {
   const pecas = p.quantidade === 1 ? "1 peça" : `${p.quantidade} peças`;
   return [
-    "Olá, PROLAV! Conheci o trabalho de vocês pela página e quero pedir uma avaliação.",
+    "Olá, PROLAV! Conheci o trabalho de vocês pela página e quero pedir um orçamento.",
     `• Móvel: ${p.moveis.join(", ")} (${pecas})`,
     `• Preciso resolver: ${p.problemas.join(", ")}`,
     `• Onde: ${p.local.trim()}`,
     `• Para quando: ${p.prazo}`,
+    "Vou enviar fotos e, se der, um vídeo curto.",
   ].join("\n");
 }
 

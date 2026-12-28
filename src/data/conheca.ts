@@ -4,8 +4,8 @@
 // 1. scripts/video-conheca.sh original.mp4 nome-novo INICIO DURACAO   (gera .mp4 e capa .webp leves)
 // 2. Troque o nome em `clipe("...")` abaixo. A capa acompanha sozinha.
 //
-// REGRAS DE TEXTO: não prometer preço nem orçamento por foto; não dizer se a avaliação é visita ou
-// conversa, nem se é paga; usar "impermeabilização" ou "proteção"; só entra o que a PROLAV confirmou.
+// REGRAS DE TEXTO: o orçamento é feito pelas fotos e pelo vídeo que a pessoa manda. Não prometer preço
+// na hora, prazo nem negociação; usar "impermeabilização" ou "proteção"; só entra o que a PROLAV confirmou.
 import type { Caso } from "@/lib/conheca";
 
 export type Clipe = { video: string; capa: string };
@@ -41,7 +41,8 @@ export const ABERTURA = {
   mouse: "o mouse",
   pergunta: "E o seu, como está?",
   direto: "Falar agora",
-  mensagemDireta: "Olá, PROLAV! Quero pedir uma avaliação para o meu estofado.",
+  mensagemDireta:
+    "Olá, PROLAV! Quero pedir um orçamento para o meu estofado. Vou enviar fotos e, se der, um vídeo curto.",
 };
 
 export type ConteudoCaso = {
@@ -59,7 +60,7 @@ export type ConteudoCaso = {
     /** Frases que acompanham a animação, do começo ao fim. */
     frases: string[];
   };
-  avaliacao: string;
+  explicacao: string;
   /** Mensagem de quem pula as perguntas. */
   mensagemDireta: string;
 };
@@ -121,10 +122,10 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
         "A sujeira que estava no fundo sai junto com a água.",
       ],
     },
-    avaliacao:
-      "Cada tecido e cada sujeira pedem um cuidado. Por isso a gente olha antes de dar o valor.",
+    explicacao:
+      "Cada tecido e cada sujeira pedem um cuidado. Por isso a gente olha as fotos antes de dar o valor.",
     mensagemDireta:
-      "Olá, PROLAV! Meu estofado está com sujeira ou cheiro e quero pedir uma avaliação.",
+      "Olá, PROLAV! Meu estofado está com sujeira ou cheiro e quero pedir um orçamento. Vou enviar fotos e, se der, um vídeo curto.",
   },
   mancha: {
     nome: "Mancha",
@@ -182,9 +183,10 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
         "Aí a máquina puxa o que se soltou.",
       ],
     },
-    avaliacao:
-      "Café, gordura e urina pedem produtos diferentes. Por isso a gente olha antes de dar o valor.",
-    mensagemDireta: "Olá, PROLAV! Meu estofado está com mancha e quero pedir uma avaliação.",
+    explicacao:
+      "Café, gordura e urina pedem produtos diferentes. Por isso a gente olha as fotos antes de dar o valor.",
+    mensagemDireta:
+      "Olá, PROLAV! Meu estofado está com mancha e quero pedir um orçamento. Vou enviar fotos e, se der, um vídeo curto.",
   },
   protecao: {
     nome: "Medo de manchar",
@@ -224,9 +226,10 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
         "Com proteção, cada fibra ganha uma camada fina. O líquido para em cima.",
       ],
     },
-    avaliacao:
-      "Cada tecido recebe a proteção de um jeito. Por isso a gente olha antes de dar o valor.",
-    mensagemDireta: "Olá, PROLAV! Quero proteger meu estofado e pedir uma avaliação.",
+    explicacao:
+      "Cada tecido recebe a proteção de um jeito. Por isso a gente olha as fotos antes de dar o valor.",
+    mensagemDireta:
+      "Olá, PROLAV! Quero proteger meu estofado e pedir um orçamento. Vou enviar fotos e, se der, um vídeo curto.",
   },
 };
 
@@ -250,7 +253,7 @@ export const DONOS = {
 };
 
 export const PEDIDO = {
-  titulo: "Primeiro a avaliação, depois o preço",
+  titulo: "Mande fotos e receba seu orçamento",
   perguntas: [
     "Qual é o móvel?",
     "O que você quer resolver?",
@@ -265,9 +268,10 @@ export const PEDIDO = {
   localExemplo: "Ex.: Arapiraca",
   continuar: "Continuar",
   enviar: "Abrir o WhatsApp",
-  previa: "A mensagem já vai pronta. É só enviar:",
+  fotos: "Mande fotos e, se puder, um vídeo curto do estofado.",
+  previa: "A mensagem já vai pronta:",
   pular: "Pular e falar agora",
   naoAbriu: "O WhatsApp não abriu? Toque aqui",
   instagram: "Ainda não quer chamar? Veja nosso Instagram",
-  barra: "Pedir avaliação",
+  barra: "Pedir orçamento",
 };

@@ -63,11 +63,13 @@ describe("perguntas", () => {
     p = alternaMovel({ ...p, quantidade: 6 }, "Tapete");
     expect(p).toMatchObject({ moveis: ["Sofá"], quantidade: 6 });
   });
-  it("monta a mensagem pronta, sem pedir foto nem preço", () => {
+  it("monta a mensagem pronta e avisa que vai mandar fotos e vídeo", () => {
     const m = mensagemDoPedido(cheio);
     expect(m).toContain("• Móvel: Sofá, Colchão (3 peças)");
     expect(m).toContain("• Onde: Arapiraca\n");
-    expect(m).not.toMatch(/foto|orçamento|preço/i);
+    expect(m.endsWith("\nVou enviar fotos e, se der, um vídeo curto.")).toBe(true);
+    expect(m).toContain("quero pedir um orçamento");
+    expect(m).not.toMatch(/preço|desconto/i);
   });
   it("classifica o pedido e não manda texto digitado para os pixels", () => {
     expect(notaDoPedido(cheio)).toBe("hot");
@@ -128,8 +130,12 @@ describe("regras de conteúdo", () => {
   const textos = JSON.stringify([ABERTURA, CASOS, DONOS, PEDIDO]);
   it("não usa o que o cliente não pode afirmar", () => {
     expect(textos).not.toMatch(
-      /blindag|orçamento|gr[aá]tis|gratuit|visita|três vezes|3x|\d%|bact[ée]ria|prêmi|lavagem simples|por foto|envie|mande/i,
+      /blindag|avaliaç|na hora|em minutos|desconto|negoci|gr[aá]tis|gratuit|visita|três vezes|3x|\d%|bact[ée]ria|prêmi|lavagem simples/i,
     );
+  });
+  it("todo atalho direto avisa que vai mandar fotos e vídeo", () => {
+    for (const m of [ABERTURA.mensagemDireta, ...CASO_KEYS.map((k) => CASOS[k].mensagemDireta)])
+      expect(m).toMatch(/orçamento.* Vou enviar fotos e, se der, um vídeo curto\.$/);
   });
   it("todos os vídeos, capas e fotos existem", () => {
     const arquivos = [...textos.matchAll(/"(\/media\/[^"]+)"/g)].map((m) => m[1]!);
