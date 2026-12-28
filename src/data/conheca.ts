@@ -22,23 +22,37 @@ export type Etapa = { texto: string; alt: string } & (
 
 const foto = (nome: string) => `/media/antes-depois/${nome}-720.webp`;
 
+/** Par de fotos do MESMO móvel. A de depois foi ajustada só no ângulo, para as duas se encaixarem. */
+export type Foto = {
+  antes: string;
+  depois: string;
+  alt: string;
+  legenda: string;
+  legendaDepois: string;
+  /** Ponto da foto que fica visível quando ela é cortada (0 a 1). */
+  foco: [number, number];
+  /** Passada de demonstração: de (x, y) até (x, y), em fração do quadro. */
+  passada: [number, number, number, number];
+};
+
 export const ABERTURA = {
-  pergunta: "O que está incomodando no seu estofado?",
-  apoio: "Higienização e impermeabilização na sua casa, em Maceió e todo Alagoas.",
-  pressa: "Estou com pressa, quero falar agora",
-  clipe: clipe("abertura"),
-  alt: "Equipe da PROLAV cuidando de um sofá na sala de um apartamento",
+  /** O começo do título muda no computador, onde não há dedo na tela. */
+  dedo: "o dedo",
+  mouse: "o mouse",
+  pergunta: "E o seu, como está?",
+  direto: "Falar agora",
+  mensagemDireta: "Olá, PROLAV! Quero pedir uma avaliação para o meu estofado.",
 };
 
 export type ConteudoCaso = {
-  /** Nome curto, usado nos botões. */
+  /** Nome curto, usado para trocar de assunto. */
   nome: string;
-  miniatura: string;
-  /** Abertura de quem já chega pelo anúncio deste assunto. */
-  titulo: string;
-  apoio: string;
-  clipe: Clipe;
-  clipeAlt: string;
+  /** A resposta da pessoa para "E o seu, como está?". */
+  resposta: string;
+  /** Primeira tela. Com `foto`, a pessoa passa o dedo; com `clipe`, assiste ao vídeo real. */
+  abertura: { titulo: string; apoio: string } & (
+    { foto: Foto } | { clipe: Clipe; alt: string; legenda: string }
+  );
   servico: { titulo: string; etapas: Etapa[]; nota: string };
   fibra: {
     titulo: string;
@@ -53,11 +67,20 @@ export type ConteudoCaso = {
 export const CASOS: Record<Caso, ConteudoCaso> = {
   sujeira: {
     nome: "Sujeira e cheiro",
-    miniatura: "/media/conheca/t-sujeira.webp",
-    titulo: "A sujeira que dá cheiro fica no fundo do tecido",
-    apoio: "É lá que a PROLAV limpa, na sua casa, em Maceió e em todo Alagoas.",
-    clipe: clipe("extracao"),
-    clipeAlt: "Máquina da PROLAV abrindo uma faixa limpa em um assento de sofá",
+    resposta: "Sujo ou com cheiro",
+    abertura: {
+      titulo: "neste sofá",
+      apoio: "limpam e protegem o seu na sua casa, em Maceió e todo Alagoas.",
+      foto: {
+        antes: "/media/conheca/dedo-sofa-antes.webp",
+        depois: "/media/conheca/dedo-sofa-depois.webp",
+        alt: "Sofá claro de um cliente, com o encosto escurecido e o assento marcado",
+        legenda: "Sofá de um cliente, antes.",
+        legendaDepois: "O mesmo sofá, depois da PROLAV.",
+        foco: [0.5, 0.5],
+        passada: [0.02, 0.25, 0.3, 0.25],
+      },
+    },
     servico: {
       titulo: "Como a gente limpa",
       etapas: [
@@ -82,10 +105,10 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
           alt: "Água escura retirada pela máquina sendo descartada",
         },
         {
-          antes: foto("sofa-linho-antes"),
-          depois: foto("sofa-linho-depois"),
-          texto: "Outro atendimento: o mesmo sofá, antes e depois.",
-          alt: "Sofá retrátil claro",
+          antes: foto("cadeiras-losango-antes"),
+          depois: foto("cadeiras-losango-depois"),
+          texto: "Outro atendimento: as mesmas cadeiras, antes e depois.",
+          alt: "Cadeiras claras com encosto em losangos",
         },
       ],
       nota: "Cenas reais de atendimentos diferentes.",
@@ -105,11 +128,20 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
   },
   mancha: {
     nome: "Mancha",
-    miniatura: "/media/conheca/t-mancha.webp",
-    titulo: "Antes de esfregar a mancha, deixe a gente olhar",
-    apoio: "A PROLAV cuida do seu estofado na sua casa, em Maceió e em todo Alagoas.",
-    clipe: clipe("mancha-perto"),
-    clipeAlt: "Técnica da PROLAV olhando de perto o assento de um sofá",
+    resposta: "Com mancha",
+    abertura: {
+      titulo: "nesta mancha",
+      apoio: "cuidam do seu na sua casa, em Maceió e todo Alagoas.",
+      foto: {
+        antes: "/media/conheca/dedo-colchao-antes.webp",
+        depois: "/media/conheca/dedo-colchao-depois.webp",
+        alt: "Colchão de um cliente com uma mancha grande e amarelada",
+        legenda: "Colchão de um cliente, antes.",
+        legendaDepois: "O mesmo colchão. Nem toda mancha sai por completo.",
+        foco: [0.45, 0.5],
+        passada: [0.1, 0.3, 0.44, 0.32],
+      },
+    },
     servico: {
       titulo: "Como a gente trata a mancha",
       etapas: [
@@ -134,10 +166,10 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
           alt: "Sofá limpo e arrumado com almofadas",
         },
         {
-          antes: foto("colchao-antes"),
-          depois: foto("colchao-depois"),
-          texto: "Outro atendimento: o mesmo colchão, antes e depois.",
-          alt: "Colchão de casal",
+          antes: foto("sofa-linho-antes"),
+          depois: foto("sofa-linho-depois"),
+          texto: "Outro atendimento: o mesmo sofá, antes e depois.",
+          alt: "Sofá retrátil claro",
         },
       ],
       nota: "Cenas reais de atendimentos diferentes. Nem toda mancha sai por completo.",
@@ -156,11 +188,14 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
   },
   protecao: {
     nome: "Medo de manchar",
-    miniatura: "/media/conheca/t-protecao.webp",
-    titulo: "Caiu no sofá. E se ficasse só em cima do tecido?",
-    apoio: "É a impermeabilização da PROLAV, feita na sua casa, em Maceió e em todo Alagoas.",
-    clipe: clipe("gotas"),
-    clipeAlt: "Líquido azul formando gotas em cima de um tecido protegido",
+    resposta: "Limpo, quero proteger",
+    abertura: {
+      titulo: "Caiu no tecido. Virou gota.",
+      apoio: "impermeabilizam o seu na sua casa, em Maceió e todo Alagoas.",
+      clipe: clipe("gotas"),
+      alt: "Líquido azul formando gotas em cima de um tecido protegido",
+      legenda: "Vídeo real de um tecido protegido.",
+    },
     servico: {
       titulo: "Como a gente protege",
       etapas: [
@@ -197,7 +232,11 @@ export const CASOS: Record<Caso, ConteudoCaso> = {
 
 export const DONOS = {
   titulo: "Quem vai à sua casa",
+  nomes: "Handerson e Ruana",
   texto: "Handerson Lima e Ruana Clemente, os donos da PROLAV.",
+  /** Fala publicada pela Tribuna Hoje (13/11/2026). Não editar o texto. */
+  fala: "Não existe um procedimento único que possa ser aplicado em todos os materiais.",
+  falaDe: "Handerson Lima, à Tribuna Hoje",
   alt: "Ruana Clemente e Handerson Lima, donos da PROLAV, em entrevista ao portal Tribuna Hoje",
   /** Capa pública da entrevista. Para usar uma foto própria, troque só este endereço. */
   foto: "https://i.ytimg.com/vi/FzjEcMhDpNE/maxresdefault.jpg",
@@ -210,30 +249,25 @@ export const DONOS = {
   garantiasProtecao: ["Impermeabilização não inflamável", "1 ano de garantia na impermeabilização"],
 };
 
-export const AVALIACAO = {
-  titulo: "Primeiro a avaliação, depois o preço",
-  foto: "/media/antes-depois/sofa-linho-antes-1200.webp",
-  fotoAlt: "Sofá claro com o encosto escurecido e marcas no assento",
-  /** x, y: ponto da foto (0 a 1) para onde a câmera vai. */
-  pontos: [
-    { nome: "Tecido", texto: "O que limpa um tecido pode marcar outro.", x: 0.13, y: 0.52 },
-    { nome: "Mancha", texto: "O cuidado muda com o que caiu e há quanto tempo.", x: 0.62, y: 0.32 },
-    { nome: "Estado", texto: "Tecido gasto pede mais delicadeza.", x: 0.8, y: 0.68 },
-  ],
-};
-
 export const PEDIDO = {
-  titulos: [
+  titulo: "Primeiro a avaliação, depois o preço",
+  perguntas: [
     "Qual é o móvel?",
     "O que você quer resolver?",
     "Onde você está?",
     "Para quando você precisa?",
   ],
+  marcou: "Você marcou:",
+  trocar: "Trocar",
+  pronto: "Pronto",
   quantidade: "Quantas peças?",
-  local: "Bairro ou cidade",
-  localExemplo: "Ex.: Jatiúca, Maceió",
+  local: "Outro bairro ou cidade",
+  localExemplo: "Ex.: Arapiraca",
   continuar: "Continuar",
   enviar: "Abrir o WhatsApp",
   previa: "A mensagem já vai pronta. É só enviar:",
   pular: "Pular e falar agora",
+  naoAbriu: "O WhatsApp não abriu? Toque aqui",
+  instagram: "Ainda não quer chamar? Veja nosso Instagram",
+  barra: "Pedir avaliação",
 };

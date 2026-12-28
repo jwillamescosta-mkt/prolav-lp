@@ -1,5 +1,5 @@
 /* Estilo só da /conheca. Carregado pela rota, não entra nas outras páginas.
-   Cada tela cabe inteira no celular: imagem em cima, texto embaixo, botões no rodapé. */
+   A primeira tela não pode parecer anúncio: fundo branco, foto sem texto por cima, título em texto comum. */
 @font-face {
   font-family: "Instrument Sans";
   src: url("/fonts/instrument-sans.woff2") format("woff2");
@@ -14,11 +14,16 @@
   --azul: #0088ff;
   --cinza: #64748b;
   --barra: 78px;
-  --abas: 50px;
+  --topo: 50px;
+  --abas: 48px;
   --solta: cubic-bezier(0.2, 0.8, 0.2, 1);
   background: #fff;
   color: #3c4c66;
-  font: 400 19px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font:
+    400 19px/1.4 "Instrument Sans",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   overflow-x: clip;
 }
 .cnh *,
@@ -80,12 +85,20 @@ body:has(.cnh) {
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-  height: calc(100svh - var(--abas));
-  min-height: 520px;
+  height: calc(100svh - var(--topo));
+  min-height: 500px;
   padding-bottom: var(--barra);
-  scroll-margin-top: var(--abas);
+  scroll-margin-top: var(--topo);
   overflow: hidden;
   background: #fff;
+}
+#servico .cnh-tela {
+  height: calc(100svh - var(--topo) - var(--abas));
+}
+#quem {
+  grid-template-rows: 62vw auto;
+  height: auto;
+  min-height: 0;
 }
 .cnh-meio {
   position: relative;
@@ -150,87 +163,210 @@ body:has(.cnh) {
   opacity: 1;
 }
 
+/* ---------- topo ---------- */
+.cnh-topo {
+  position: sticky;
+  top: 0;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topo);
+  padding: 0 18px;
+  background: #fff;
+  border-bottom: 1px solid #e3e9f0;
+}
+.cnh-topo img {
+  width: 104px;
+  height: auto;
+}
+.cnh-topo button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--marinho);
+  font-size: 17px;
+  font-weight: 600;
+}
+.cnh-topo svg {
+  width: 21px;
+  height: 21px;
+  color: #008f60;
+}
+
 /* ---------- 1. abertura ---------- */
 .cnh-abre {
-  height: 100svh;
-  min-height: 600px;
-  padding-bottom: 0;
-  background: var(--marinho);
-  color: #d3deef;
+  display: grid;
+  grid-template: auto minmax(200px, 1fr) auto / minmax(0, 1fr);
+  min-height: calc(100svh - var(--topo));
 }
 .cnh-abre h1 {
-  color: #fff;
+  padding: 14px 18px 12px;
+  font-size: clamp(27px, 8.2vw, 38px);
 }
-.cnh-abre .cnh-texto {
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
+.cnh-so-mouse {
+  display: none;
 }
-.cnh-abre .cnh-clipe > * {
-  object-position: 22% 38%;
-}
-.cnh-logo {
-  width: 128px;
-  height: auto;
-  margin-bottom: 2px;
-}
-.cnh-casos {
+.cnh-foto {
   display: grid;
-  gap: 8px;
-  margin-top: 4px;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  margin: 0;
 }
-.cnh-casos a {
+.cnh-dedo {
+  position: relative;
+  overflow: hidden;
+  background: #d9dee4;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.cnh-dedo > :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.cnh-pino {
+  position: absolute;
+  left: 20%;
+  top: 30%;
   display: grid;
-  grid-template-columns: 60px 1fr 24px;
-  align-items: center;
-  gap: 14px;
-  min-height: 60px;
-  padding-right: 14px;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: -29px;
+  border-radius: 50%;
   background: #fff;
   color: var(--marinho);
-  font-size: 21px;
+  box-shadow: 0 2px 14px #081d4240;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cnh .cnh-pino svg {
+  width: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-limpo] > .cnh-pino {
+  opacity: 0;
+}
+.cnh-foto figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 40px;
+  padding: 0 18px;
+  color: #52627a;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.cnh-foto figcaption button {
+  flex: none;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0062c4;
   font-weight: 600;
-  text-decoration: none;
-  border-radius: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cnh-conversa {
+  display: grid;
+  gap: 12px;
+  padding: 6px 18px 22px;
+}
+.cnh-gente {
+  display: grid;
+  grid-template-columns: 48px 48px 1fr;
+  align-items: center;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.cnh-gente b {
+  color: var(--marinho);
+  font-weight: 600;
+}
+.cnh-gente p {
+  margin-left: 4px;
+}
+.cnh-gente span {
+  position: relative;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
   overflow: hidden;
-  transition: transform 0.2s var(--solta);
+  background: var(--marinho);
 }
-.cnh-casos a:active {
-  transform: scale(0.98);
+/* Recorte da capa da entrevista: um rosto em cada círculo */
+.cnh-gente img {
+  position: absolute;
+  left: -170px;
+  top: -14px;
+  width: 307px;
+  max-width: none;
 }
-.cnh-casos img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
+.cnh-gente span + span {
+  margin-left: -8px;
+  width: 48px;
+}
+.cnh-gente span + span img {
+  left: -257px;
+  top: -12px;
+}
+.cnh-abre h2 {
+  margin-top: 4px;
+  font-size: 25px;
+}
+.cnh-respostas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cnh-respostas a {
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  min-height: 52px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--marinho);
+  color: var(--marinho);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.cnh-respostas :is([aria-current], a:active) {
+  background: var(--marinho);
+  color: #fff;
 }
 .cnh svg {
   width: 24px;
   height: 24px;
 }
-.cnh-casos svg,
-.cnh-toque svg {
+.cnh-toque svg,
+.cnh-barra svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.cnh-curto {
-  grid-template-columns: 1fr 1fr;
-}
-.cnh-curto a {
-  display: grid;
-  place-items: center;
-  grid-template-columns: 1fr;
-  min-height: 50px;
-  padding: 6px 10px;
-  background: none;
-  color: #fff;
-  font-size: 18px;
-  line-height: 1.1;
-  text-align: center;
-  box-shadow: inset 0 0 0 2px #ffffff66;
-}
-.cnh-outro {
-  font-size: 16px;
 }
 .cnh-fio {
   justify-self: start;
@@ -246,7 +382,7 @@ body:has(.cnh) {
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
-:is(.cnh-abre, .cnh-escuro) .cnh-fio {
+.cnh-escuro .cnh-fio {
   color: #a9d4ff !important;
 }
 .cnh-botao {
@@ -267,21 +403,20 @@ body:has(.cnh) {
   text-decoration: none;
 }
 .cnh-botao:disabled {
-  background: #29436f;
-  color: #a5b6d1 !important;
+  background: #d3dde9;
+  color: #56677f !important;
   cursor: default;
 }
 
-/* Trocar de assunto: fica preso no topo */
+#servico {
+  scroll-margin-top: var(--topo);
+}
 .cnh-abas {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: grid;
   grid-template-columns: 1.25fr 0.75fr 1.25fr;
   height: var(--abas);
   background: #fff;
-  border-bottom: 1px solid #d5dde7;
+  border-block: 1px solid #d5dde7;
 }
 .cnh-abas a {
   display: grid;
@@ -504,7 +639,7 @@ body:has(.cnh) {
   width: auto;
   min-width: 200%;
   object-fit: cover;
-  object-position: 100% 30%;
+  object-position: 100% 12%;
 }
 #quem .cnh-frase {
   min-height: 0;
@@ -522,42 +657,79 @@ body:has(.cnh) {
     0 0.12em/22px no-repeat;
 }
 
-/* ---------- 5. avaliação ---------- */
-.cnh-lente img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  transition:
-    transform 0.9s cubic-bezier(0.5, 0.05, 0.15, 1),
-    object-position 0.9s;
+.cnh blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--verde);
+  color: var(--marinho);
 }
-#avaliacao .cnh-frase {
-  min-height: 2.8em;
+.cnh cite {
+  color: #52627a;
+  font-size: 16px;
+  font-style: normal;
 }
 
-/* ---------- 6. pedido ---------- */
+/* ---------- 5. pedido ---------- */
 .cnh-pedido {
   display: grid;
-  align-items: start;
-  min-height: calc(100svh - var(--abas));
-  padding: 26px 20px 30px;
-  scroll-margin-top: var(--abas);
+  align-content: start;
+  gap: 20px;
+  min-height: calc(100svh - var(--topo));
+  padding: 26px 18px 30px;
+  scroll-margin-top: var(--topo);
+  background: #eaf1f9;
+}
+.cnh-pedido > div {
+  display: grid;
+  gap: 8px;
+}
+.cnh h3 {
+  margin: 0;
+  color: var(--marinho);
+  font-size: 25px;
+  font-weight: 600;
+  font-stretch: 84%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.cnh h3:focus {
+  outline: 0;
+}
+.cnh-passos {
+  display: flex;
+  gap: 6px;
+}
+.cnh-passos i {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: #cfdbe8;
+}
+.cnh-passos [data-feito] {
+  background: #00a36c;
+}
+.cnh-marcou {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 14px;
+  font-size: 17px;
+}
+.cnh-marcou b {
+  color: var(--marinho);
+  font-weight: 600;
+}
+.cnh-marcou .cnh-grade {
+  grid-column: 1 / -1;
+  padding: 6px 0 10px;
 }
 .cnh-caixa {
   display: grid;
-  gap: 16px;
+  align-content: start;
+  gap: 14px;
   width: 100%;
   max-width: 600px;
-  margin: 0 auto;
-}
-.cnh-caixa h2 {
-  animation: cnh-entra 0.4s var(--solta);
-}
-.cnh-conta {
-  color: #a9d4ff;
-  font-weight: 600;
+  scroll-margin-top: calc(var(--topo) + 16px);
 }
 .cnh-grade {
   display: grid;
@@ -576,15 +748,14 @@ body:has(.cnh) {
   line-height: 1.12;
 }
 .cnh-grade [aria-pressed="true"] {
-  background: var(--azul);
-  background: #9fd4ff;
-  box-shadow: inset 0 0 0 4px var(--azul);
+  background: var(--marinho);
+  color: #fff;
 }
 .cnh-quantos {
   display: grid;
   grid-template-columns: 1fr 56px 44px 56px;
   align-items: center;
-  color: #fff;
+  color: var(--marinho);
   font-weight: 600;
 }
 .cnh-quantos output {
@@ -595,7 +766,7 @@ body:has(.cnh) {
   height: 52px;
   border: 0;
   border-radius: 12px;
-  background: #ffffff24;
+  background: #fff;
   font-size: 28px;
   line-height: 1;
 }
@@ -606,7 +777,7 @@ body:has(.cnh) {
 .cnh-campo {
   display: grid;
   gap: 8px;
-  color: #fff;
+  color: var(--marinho);
   font-weight: 600;
 }
 .cnh-campo input {
@@ -638,6 +809,10 @@ body:has(.cnh) {
   font-size: 17px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.cnh-insta {
+  margin-top: 4px;
+  font-size: 17px !important;
 }
 .cnh-pe {
   display: flex;
@@ -674,7 +849,7 @@ body:has(.cnh) {
   z-index: 20;
   inset: auto 0 0;
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 58px 1fr;
   gap: 10px;
   align-content: center;
   height: var(--barra);
@@ -705,13 +880,21 @@ body:has(.cnh) {
   white-space: nowrap;
 }
 .cnh-barra .cnh-verde {
+  flex-direction: column;
+  gap: 1px;
   background: var(--verde);
   color: #03251a;
+  font-size: 20px;
+  line-height: 1.05;
+}
+.cnh-barra small {
+  font-size: 14.5px;
+  font-weight: 500;
 }
 
-/* Com o aviso de cookies aberto, a abertura encolhe para nada ficar escondido atrás dele */
+/* Com o aviso de cookies aberto, a primeira tela reserva o lugar dele */
 body:has([aria-label="Aviso de cookies"]) .cnh-abre {
-  padding-bottom: 150px;
+  padding-bottom: 126px;
 }
 body:has(.cnh) [aria-label="Aviso de cookies"] {
   padding: 10px 14px;
@@ -723,10 +906,9 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
 @media (max-width: 899px) and (max-height: 740px) {
   .cnh {
     --barra: 68px;
+    --topo: 46px;
+    --abas: 44px;
     font-size: 18px;
-  }
-  .cnh h1 {
-    font-size: 29px;
   }
   .cnh h2 {
     font-size: 27px;
@@ -735,33 +917,93 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
     gap: 7px;
     padding: 12px 18px 10px;
   }
-  .cnh-logo {
-    width: 108px;
+  .cnh-abre h1 {
+    padding: 10px 18px 9px;
+    font-size: 28px;
   }
-  .cnh-casos a {
-    min-height: 52px;
-    font-size: 19px;
-    grid-template-columns: 52px 1fr 24px;
+  .cnh-abre h2 {
+    margin: 0;
+    font-size: 23px;
   }
-  .cnh-curto a {
-    grid-template-columns: 1fr;
+  .cnh-foto figcaption {
+    min-height: 34px;
+  }
+  .cnh-foto figcaption button {
+    min-height: 34px;
+  }
+  .cnh-conversa {
+    gap: 9px;
+    padding: 2px 18px 14px;
+  }
+  .cnh-gente {
+    font-size: 16px;
+  }
+  .cnh-respostas a {
     min-height: 46px;
+    padding: 6px 12px;
     font-size: 17px;
   }
-  .cnh-casos img {
-    width: 52px;
-    height: 52px;
-  }
   .cnh-barra button {
-    min-height: 50px;
+    min-height: 52px;
+  }
+  /* Tela baixa: a primeira pergunta e o botão de continuar cabem juntos */
+  .cnh-pedido {
+    gap: 12px;
+    padding-top: 14px;
+  }
+  .cnh-pedido > div {
+    gap: 4px;
+  }
+  .cnh-pedido h2 {
+    font-size: 24px;
+  }
+  .cnh-pedido > div p,
+  .cnh-marcou {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .cnh-caixa {
+    gap: 10px;
+  }
+  .cnh h3 {
+    font-size: 22px;
+  }
+  .cnh-caixa .cnh-grade {
+    gap: 8px;
+  }
+  .cnh-caixa .cnh-grade button {
+    min-height: 48px;
+  }
+  /* Tela baixa com o aviso aberto: a foto encolhe um pouco e as três respostas continuam à vista */
+  body:has([aria-label="Aviso de cookies"]) .cnh-abre {
+    grid-template-rows: auto minmax(140px, 1fr) auto;
+    padding-bottom: 112px;
+  }
+  body:has(.cnh) [aria-label="Aviso de cookies"] {
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+  body:has(.cnh) [aria-label="Aviso de cookies"] > div {
+    margin-top: 7px;
   }
 }
 @media (max-width: 359px) {
   .cnh-abas a {
     font-size: 14px;
   }
-  .cnh-barra button {
-    font-size: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cnh-so-dedo {
+    display: none;
+  }
+  .cnh-so-mouse {
+    display: inline;
+  }
+  .cnh-respostas a:hover {
+    background: #e4edf7;
+  }
+  .cnh-respostas [aria-current]:hover {
+    background: var(--marinho);
   }
 }
 
@@ -769,17 +1011,70 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
 @media (min-width: 900px) {
   .cnh {
     --barra: 88px;
-    --abas: 60px;
+    --topo: 64px;
+    --abas: 58px;
     font-size: clamp(20px, 1.5vw, 24px);
-  }
-  .cnh h1 {
-    font-size: clamp(46px, min(4.7vw, 8.6vh), 84px);
   }
   .cnh h2 {
     font-size: clamp(42px, min(4.1vw, 8vh), 72px);
   }
+  .cnh h3 {
+    font-size: 32px;
+  }
+  .cnh-topo {
+    padding: 0 clamp(28px, 4vw, 72px);
+  }
+  .cnh-topo img {
+    width: 138px;
+  }
+  .cnh-topo button {
+    font-size: 19px;
+  }
+  .cnh-abre,
+  body:has([aria-label="Aviso de cookies"]) .cnh-abre {
+    grid-template: minmax(0, 0.8fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.35fr);
+    height: calc(100svh - var(--topo));
+    min-height: 580px;
+    padding: 0;
+  }
+  .cnh-abre h1 {
+    align-self: end;
+    padding: 24px 32px 26px clamp(28px, 4vw, 72px);
+    font-size: clamp(44px, min(4.9vw, 9.5vh), 92px);
+  }
+  .cnh-foto {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .cnh-foto figcaption {
+    min-height: 56px;
+    font-size: 18px;
+  }
+  .cnh-conversa {
+    align-content: start;
+    gap: 18px;
+    max-width: 640px;
+    padding: 0 32px 24px clamp(28px, 4vw, 72px);
+  }
+  .cnh-gente {
+    font-size: 20px;
+  }
+  .cnh-abre h2 {
+    margin-top: 10px;
+    font-size: 32px;
+  }
+  .cnh-respostas a {
+    flex: none;
+    min-height: 58px;
+    padding: 8px 20px;
+    font-size: 20px;
+  }
   .cnh-tela {
     grid-template: minmax(0, 1fr) / minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  #quem {
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100svh - var(--topo));
+    min-height: 620px;
   }
   .cnh-texto {
     align-content: center;
@@ -789,42 +1084,14 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
   .cnh-texto > * {
     max-width: 620px;
   }
-  .cnh-tela:nth-of-type(odd):not(.cnh-abre) .cnh-meio {
+  #tecido .cnh-meio {
     order: 2;
   }
-  .cnh-abre,
-  body:has([aria-label="Aviso de cookies"]) .cnh-abre {
-    padding-bottom: 0;
+  #quem .cnh-texto {
+    gap: 16px;
   }
-  /* No computador o aviso fica sobre o vídeo, sem cobrir os três caminhos */
-  body:has(.cnh) [aria-label="Aviso de cookies"] {
-    inset: auto auto 16px 16px;
-    width: min(46vw, 560px);
-    margin: 0;
-    font-size: 15px;
-  }
-  .cnh-logo {
-    width: 176px;
-  }
-  .cnh-casos a {
-    font-size: 24px;
-    grid-template-columns: 76px 1fr 24px;
-    min-height: 76px;
-  }
-  .cnh-casos img {
-    width: 76px;
-    height: 76px;
-  }
-  .cnh-curto a {
-    grid-template-columns: 1fr;
-    min-height: 58px;
-    font-size: 20px;
-  }
-  .cnh-casos a:hover {
-    background: #dcebfb;
-  }
-  .cnh-curto a:hover {
-    background: #ffffff1f;
+  #quem h2 {
+    font-size: clamp(38px, 3.6vw, 60px);
   }
   .cnh-abas {
     grid-template-columns: repeat(3, auto);
@@ -839,15 +1106,17 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
     font-size: 17px;
   }
   .cnh-barra {
-    grid-template-columns: 240px 300px;
+    grid-template-columns: 58px 380px;
     justify-content: center;
   }
   .cnh-pedido {
-    align-items: center;
-    padding: 48px;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 110px);
+    padding: clamp(48px, 9vh, 110px) clamp(28px, 6vw, 110px) 48px;
   }
-  .cnh-caixa {
-    gap: 22px;
+  .cnh-pedido > div {
+    align-content: start;
+    gap: 20px;
   }
   .cnh-botao {
     justify-self: start;
@@ -857,7 +1126,14 @@ body:has(.cnh) [aria-label="Aviso de cookies"] {
     grid-auto-flow: column;
     justify-content: space-between;
     align-items: center;
-    padding-inline: 48px;
+    padding-inline: clamp(28px, 6vw, 110px);
+  }
+  /* No computador o aviso fica sobre a foto, sem cobrir as respostas */
+  body:has(.cnh) [aria-label="Aviso de cookies"] {
+    inset: auto 24px 72px auto;
+    width: min(46vw, 540px);
+    margin: 0;
+    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

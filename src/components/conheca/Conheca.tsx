@@ -1,19 +1,27 @@
-// Página /conheca: a pessoa diz o que incomoda e vê só aquele assunto, do serviço ao pedido.
+// Página /conheca. A primeira tela é uma demonstração, não um menu: a pessoa passa o dedo em uma foto
+// real e depois responde como está o estofado dela. Quem não responde vê a página inteira do mesmo jeito.
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import logo from "@/assets/prolav-horizontal-negativo.svg";
 import { WhatsAppIcon } from "@/components/prolav/WhatsAppIcon";
 import { INTERVIEW } from "@/data/closing";
-import { ABERTURA, AVALIACAO, CASOS, DONOS } from "@/data/conheca";
+import { ABERTURA, CASOS, DONOS, PEDIDO } from "@/data/conheca";
 import { CONSENT_EVENT, reopenConsent } from "@/lib/consent";
-import { CASO_KEYS, enviaCaminhoAosPixels, registraCaminho, type Caso } from "@/lib/conheca";
+import {
+  CASO_KEYS,
+  enviaCaminhoAosPixels,
+  ordemDasTelas,
+  registraCaminho,
+  registraEtapa,
+  type Caso,
+} from "@/lib/conheca";
 import { openWhatsApp } from "@/lib/tracking";
 import { ClipeVideo } from "./ClipeVideo";
+import { Dedo } from "./Dedo";
 import { Etapas } from "./Etapas";
 import { Fibras } from "./Fibras";
+import logo from "./logo-claro.svg";
 import { Perguntas } from "./Perguntas";
 
-const TELAS = ["servico", "tecido", "quem", "avaliacao", "pedido"];
-const MENSAGEM_GERAL = "Olá, PROLAV! Quero pedir uma avaliação para o meu estofado.";
+const TELAS = ["servico", "tecido", "quem", "pedido"];
 
 const leva = (id: string) => document.getElementById(id)?.scrollIntoView();
 
@@ -22,7 +30,9 @@ type Props = { caso: Caso | undefined; aoEscolher: (caso: Caso) => void };
 export function Conheca({ caso, aoEscolher }: Props) {
   const como = useRef<"link" | "toque">("link");
   const rolar = useRef(false);
-  const conteudo = caso && CASOS[caso];
+  const visto = caso ?? "sujeira";
+  const conteudo = CASOS[visto];
+  const { abertura } = conteudo;
 
   useEffect(() => {
     if (!caso) return;
@@ -59,66 +69,60 @@ export function Conheca({ caso, aoEscolher }: Props) {
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
+      <header className="cnh-topo">
+        <img src={logo} alt="PROLAV Higienização e Estética" width={2115} height={588} />
+        <button
+          type="button"
+          onClick={() =>
+            openWhatsApp(
+              `conheca-pressa-${caso ?? "geral"}`,
+              caso ? conteudo.mensagemDireta : ABERTURA.mensagemDireta,
+            )
+          }
+        >
+          <WhatsAppIcon />
+          {ABERTURA.direto}
+        </button>
+      </header>
       <main id="conteudo" tabIndex={-1}>
-        <section className="cnh-tela cnh-abre" aria-labelledby="cnh-titulo">
-          <div className="cnh-meio">
-            <ClipeVideo
-              key={caso ?? "geral"}
-              clipe={conteudo?.clipe ?? ABERTURA.clipe}
-              alt={conteudo?.clipeAlt ?? ABERTURA.alt}
-              principal
-            />
-          </div>
-          <div className="cnh-texto">
-            <img
-              className="cnh-logo"
-              src={logo}
-              alt="PROLAV Higienização e Estética"
-              width={2115}
-              height={588}
-            />
-            <h1 id="cnh-titulo">{conteudo?.titulo ?? ABERTURA.pergunta}</h1>
-            <p>{conteudo?.apoio ?? ABERTURA.apoio}</p>
-            {conteudo && (
-              <a
-                className="cnh-botao"
-                href="#servico"
-                onClick={(e) => {
-                  e.preventDefault();
-                  leva("servico");
-                }}
-              >
-                Ver como funciona
-              </a>
+        <section className="cnh-abre" aria-labelledby="cnh-titulo">
+          <h1 id="cnh-titulo">
+            {"foto" in abertura ? (
+              <>
+                Passe <span className="cnh-so-dedo">{ABERTURA.dedo}</span>
+                <span className="cnh-so-mouse">{ABERTURA.mouse}</span> {abertura.titulo}
+              </>
+            ) : (
+              abertura.titulo
             )}
-            {conteudo && <p className="cnh-outro">Não é isso? Escolha outro assunto:</p>}
-            <nav
-              className={conteudo ? "cnh-casos cnh-curto" : "cnh-casos"}
-              aria-label="O que está incomodando"
-            >
-              {CASO_KEYS.filter((k) => k !== caso).map((k) => (
-                <a key={k} href={`?caso=${k}`} onClick={escolhe(k)}>
-                  {!conteudo && <img src={CASOS[k].miniatura} alt="" width={200} height={200} />}
-                  <span>{CASOS[k].nome}</span>
-                  {!conteudo && <Seta />}
-                </a>
+          </h1>
+          {"foto" in abertura ? (
+            <Dedo
+              key={visto}
+              foto={abertura.foto}
+              aoLimpar={() => registraEtapa("passou_o_dedo")}
+            />
+          ) : (
+            <figure className="cnh-foto" key={visto}>
+              <div className="cnh-dedo">
+                <ClipeVideo clipe={abertura.clipe} alt={abertura.alt} principal />
+              </div>
+              <figcaption>{abertura.legenda}</figcaption>
+            </figure>
+          )}
+          <div className="cnh-conversa">
+            <div className="cnh-gente">
+              {[0, 1].map((k) => (
+                <span key={k} aria-hidden="true">
+                  <img src={DONOS.foto} alt="" decoding="async" />
+                </span>
               ))}
-            </nav>
-            {!conteudo && (
-              <button
-                type="button"
-                className="cnh-fio"
-                onClick={() => openWhatsApp("conheca-pressa", MENSAGEM_GERAL)}
-              >
-                {ABERTURA.pressa}
-              </button>
-            )}
-          </div>
-        </section>
-
-        {caso && conteudo && (
-          <>
-            <nav className="cnh-abas" aria-label="Trocar de assunto">
+              <p>
+                <b>{DONOS.nomes}</b> {abertura.apoio}
+              </p>
+            </div>
+            <h2 id="cnh-pergunta">{ABERTURA.pergunta}</h2>
+            <nav className="cnh-respostas" aria-labelledby="cnh-pergunta">
               {CASO_KEYS.map((k) => (
                 <a
                   key={k}
@@ -126,24 +130,42 @@ export function Conheca({ caso, aoEscolher }: Props) {
                   aria-current={k === caso ? "true" : undefined}
                   onClick={escolhe(k)}
                 >
-                  {CASOS[k].nome}
+                  {CASOS[k].resposta}
                 </a>
               ))}
             </nav>
-            <section className="cnh-tela" id="servico">
-              <Etapas key={caso} servico={conteudo.servico} />
-            </section>
-            <section className="cnh-tela cnh-escuro" id="tecido">
-              <Fibras key={caso} caso={caso} fibra={conteudo.fibra} />
-            </section>
-            <Quem protecao={caso === "protecao"} />
-            <Avaliacao texto={conteudo.avaliacao} />
-            <section className="cnh-pedido cnh-escuro" id="pedido" aria-label="Pedir avaliação">
-              <Perguntas caso={caso} />
-            </section>
-            <Barra caso={caso} />
-          </>
-        )}
+          </div>
+        </section>
+
+        <div id="servico">
+          <nav className="cnh-abas" aria-label="Trocar de assunto">
+            {CASO_KEYS.map((k) => (
+              <a
+                key={k}
+                href={`?caso=${k}`}
+                aria-current={k === visto ? "true" : undefined}
+                onClick={escolhe(k)}
+              >
+                {CASOS[k].nome}
+              </a>
+            ))}
+          </nav>
+          <section className="cnh-tela">
+            <Etapas key={visto} servico={conteudo.servico} />
+          </section>
+        </div>
+        <section className="cnh-tela cnh-escuro" id="tecido">
+          <Fibras key={visto} caso={visto} fibra={conteudo.fibra} />
+        </section>
+        <Quem protecao={visto === "protecao"} />
+        <section className="cnh-pedido" id="pedido" aria-labelledby="cnh-pedir">
+          <div>
+            <h2 id="cnh-pedir">{PEDIDO.titulo}</h2>
+            <p>{conteudo.avaliacao}</p>
+          </div>
+          <Perguntas caso={caso} />
+        </section>
+        <Barra perguntas={ordemDasTelas(caso).length} />
       </main>
       <footer className="cnh-rodape">
         <p>PROLAV Higienização e Estética. Maceió e todo Alagoas.</p>
@@ -178,6 +200,10 @@ function Quem({ protecao }: { protecao: boolean }) {
       <div className="cnh-texto">
         <h2>{DONOS.titulo}</h2>
         <p className="cnh-frase">{DONOS.texto}</p>
+        <blockquote>
+          <p>“{DONOS.fala}”</p>
+          <cite>{DONOS.falaDe}</cite>
+        </blockquote>
         <ul className="cnh-certo">
           {garantias.map((g) => (
             <li key={g}>{g}</li>
@@ -201,53 +227,8 @@ function Quem({ protecao }: { protecao: boolean }) {
   );
 }
 
-function Avaliacao({ texto }: { texto: string }) {
-  const [i, setI] = useState<number | null>(null);
-  const ponto = i === null ? null : AVALIACAO.pontos[i]!;
-  return (
-    <section className="cnh-tela cnh-claro" id="avaliacao">
-      <div className="cnh-meio cnh-lente" data-perto={ponto ? true : undefined}>
-        <img
-          src={AVALIACAO.foto}
-          alt={AVALIACAO.fotoAlt}
-          loading="lazy"
-          decoding="async"
-          style={
-            ponto
-              ? {
-                  transformOrigin: `${ponto.x * 100}% ${ponto.y * 100}%`,
-                  objectPosition: `${ponto.x * 100}% 50%`,
-                  transform: "scale(1.9)",
-                }
-              : undefined
-          }
-        />
-      </div>
-      <div className="cnh-texto">
-        <h2>{AVALIACAO.titulo}</h2>
-        <p>{texto}</p>
-        <div className="cnh-troca" role="group" aria-label="O que a gente olha">
-          {AVALIACAO.pontos.map((q, k) => (
-            <button
-              key={q.nome}
-              type="button"
-              aria-pressed={k === i}
-              onClick={() => setI(k === i ? null : k)}
-            >
-              {q.nome}
-            </button>
-          ))}
-        </div>
-        <p className="cnh-frase" key={i} aria-live="polite">
-          {ponto?.texto ?? "Toque para ver o que a gente olha."}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/** Os dois botões que ficam sempre no mesmo lugar: seguir a página ou pedir a avaliação. */
-function Barra({ caso }: { caso: Caso }) {
+/** Fica sempre no mesmo lugar: descer para a próxima parte ou pedir a avaliação. */
+function Barra({ perguntas }: { perguntas: number }) {
   const [atual, setAtual] = useState(-1);
   useEffect(() => {
     let quadro = 0;
@@ -272,16 +253,16 @@ function Barra({ caso }: { caso: Caso }) {
       window.removeEventListener("scroll", pede);
       window.removeEventListener("resize", pede);
     };
-  }, [caso]);
+  }, []);
   const fora = atual < 0 || atual === TELAS.length - 1;
   return (
     <div className="cnh-barra" data-fora={fora || undefined} inert={fora}>
-      <button type="button" onClick={() => leva(TELAS[atual + 1]!)}>
-        Continuar
+      <button type="button" aria-label="Próxima parte" onClick={() => leva(TELAS[atual + 1]!)}>
+        <Seta />
       </button>
       <button type="button" className="cnh-verde" onClick={() => leva("pedido")}>
-        <WhatsAppIcon />
-        Pedir avaliação
+        {PEDIDO.barra}
+        <small>{perguntas} perguntas e o WhatsApp abre</small>
       </button>
     </div>
   );
@@ -289,6 +270,6 @@ function Barra({ caso }: { caso: Caso }) {
 
 const Seta = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="m9 5 7 7-7 7" />
+    <path d="m5 9 7 7 7-7" />
   </svg>
 );

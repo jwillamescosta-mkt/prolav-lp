@@ -15,7 +15,7 @@ const APELIDOS: Record<string, Caso> = {
   impermeabilizacao: "protecao",
 };
 
-/** Lê o ?caso= do link. Valor desconhecido abre a pergunta inicial. */
+/** Lê o ?caso= do link. Valor desconhecido abre a página sem escolha feita. */
 export function lerCaso(valor: unknown): Caso | undefined {
   if (typeof valor !== "string") return undefined;
   const v = valor
@@ -61,10 +61,10 @@ const PROBLEMAS_DO_CASO: Record<Caso, string[]> = {
 
 export const problemasDoCaso = (caso: Caso) => [...PROBLEMAS_DO_CASO[caso]];
 
-export const pedidoInicial = (caso: Caso): Pedido => ({
+export const pedidoInicial = (caso?: Caso): Pedido => ({
   moveis: [],
   quantidade: 1,
-  problemas: problemasDoCaso(caso),
+  problemas: caso ? problemasDoCaso(caso) : [],
   local: "",
   prazo: "",
 });
@@ -76,6 +76,12 @@ export const TELA_PRONTA: ((p: Pedido) => boolean)[] = [
   (p) => p.local.trim().length > 1,
   (p) => p.prazo !== "",
 ];
+
+/**
+ * Ordem das perguntas. Quem já disse como está o estofado na primeira tela não responde de novo:
+ * o problema aparece preenchido e pode ser trocado.
+ */
+export const ordemDasTelas = (caso?: Caso): number[] => (caso ? [0, 2, 3] : [1, 0, 2, 3]);
 
 /** Marca ou desmarca um móvel. A quantidade nunca fica menor que o número de móveis marcados. */
 export function alternaMovel(p: Pedido, movel: string): Pedido {
@@ -122,4 +128,12 @@ export function enviaCaminhoAosPixels(caso: Caso, como: "link" | "toque") {
   const dados = { caminho: caso, como };
   if (typeof window.fbq === "function") window.fbq("trackCustom", "CaminhoEscolhido", dados);
   if (typeof window.gtag === "function") window.gtag("event", "caminho_escolhido", dados);
+}
+
+/** Até onde a pessoa foi: passou o dedo, respondeu cada pergunta. Mostra em que ponto elas desistem. */
+export function registraEtapa(etapa: string) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "etapa_conheca", etapa });
+  if (typeof window.fbq === "function") window.fbq("trackCustom", "EtapaConheca", { etapa });
+  if (typeof window.gtag === "function") window.gtag("event", "etapa_conheca", { etapa });
 }

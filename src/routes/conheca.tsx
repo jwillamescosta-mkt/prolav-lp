@@ -20,7 +20,7 @@ export const Route = createFileRoute("/conheca")({
       { title: TITULO },
       { name: "description", content: DESCRICAO },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#0E2F66" },
+      { name: "theme-color", content: "#FFFFFF" },
       { property: "og:title", content: TITULO },
       { property: "og:description", content: DESCRICAO },
       { property: "og:url", content: `${SITE_URL}/conheca` },

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ABERTURA, AVALIACAO, CASOS, DONOS, PEDIDO } from "@/data/conheca";
+import { ABERTURA, CASOS, DONOS, PEDIDO } from "@/data/conheca";
 import {
   CASO_KEYS,
   PESQUISANDO,
@@ -11,8 +11,10 @@ import {
   localParaMedicao,
   mensagemDoPedido,
   notaDoPedido,
+  ordemDasTelas,
   pedidoInicial,
   registraCaminho,
+  registraEtapa,
 } from "./conheca";
 
 const publico = resolve(__dirname, "../../public");
@@ -46,6 +48,11 @@ describe("perguntas", () => {
       false,
       false,
     ]);
+  });
+  it("quem já respondeu na primeira tela não responde de novo", () => {
+    expect(ordemDasTelas("mancha")).toEqual([0, 2, 3]);
+    expect(ordemDasTelas()).toEqual([1, 0, 2, 3]);
+    expect(pedidoInicial().problemas).toEqual([]);
   });
   it("a quantidade acompanha os móveis até a pessoa mudar", () => {
     let p = alternaMovel(pedidoInicial("mancha"), "Sofá");
@@ -89,8 +96,20 @@ describe("medição do caminho", () => {
   });
 });
 
+describe("medição das etapas", () => {
+  it("mostra até onde a pessoa foi", () => {
+    window.dataLayer = [];
+    window.fbq = vi.fn();
+    registraEtapa("passou_o_dedo");
+    expect(window.dataLayer).toEqual([{ event: "etapa_conheca", etapa: "passou_o_dedo" }]);
+    expect(window.fbq).toHaveBeenCalledWith("trackCustom", "EtapaConheca", {
+      etapa: "passou_o_dedo",
+    });
+  });
+});
+
 describe("regras de conteúdo", () => {
-  const textos = JSON.stringify([ABERTURA, CASOS, DONOS, AVALIACAO, PEDIDO]);
+  const textos = JSON.stringify([ABERTURA, CASOS, DONOS, PEDIDO]);
   it("não usa o que o cliente não pode afirmar", () => {
     expect(textos).not.toMatch(
       /blindag|orçamento|gr[aá]tis|gratuit|visita|três vezes|3x|\d%|bact[ée]ria|prêmi|lavagem simples|por foto|envie|mande/i,
@@ -102,9 +121,13 @@ describe("regras de conteúdo", () => {
     expect(arquivos.filter((a) => !existsSync(publico + a))).toEqual([]);
   });
   it("antes e depois é sempre do mesmo móvel", () => {
-    for (const k of CASO_KEYS)
+    for (const k of CASO_KEYS) {
+      const { abertura } = CASOS[k];
+      if ("foto" in abertura)
+        expect(abertura.foto.antes.replace("-antes.", "-depois.")).toBe(abertura.foto.depois);
       for (const e of CASOS[k].servico.etapas)
         if ("antes" in e) expect(e.antes.replace("-antes-", "-depois-")).toBe(e.depois);
+    }
   });
   it("fica fora do Google e do sitemap", () => {
     expect(readFileSync(`${publico}/sitemap.xml`, "utf8")).not.toContain("conheca");
