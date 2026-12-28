@@ -2,6 +2,8 @@
 // Página curta: o lead resolve na primeira dobra; quem rola encontra prova, resultados e serviços.
 // Fatos e números vêm do playbook da PROLAV — altere aqui, não nos componentes.
 
+import { AVALIACAO } from "./content";
+
 /** Endereço público do site (usado na imagem de compartilhamento). Troque se mudar de domínio. */
 export const SITE_URL = "https://prolav-lp.lovable.app";
 
@@ -12,8 +14,8 @@ export const LP_HERO = {
   titleEmphasis: "seu conforto tratado com excelência.",
   subtitle: "Sofás, colchões e cadeiras limpos, higienizados e blindados, sem sair de casa.",
   cta: "Pedir orçamento no WhatsApp",
-  ctaMessage: "Olá, PROLAV! Quero um orçamento. Vou enviar uma foto do meu estofado.",
-  ctaHint: "Envie uma foto do estofado e receba o valor.",
+  ctaMessage: AVALIACAO.message,
+  ctaHint: AVALIACAO.heroHint,
   proofs: ["5 anos de experiência", "+500 estofados higienizados"],
   scrollCue: "Veja resultados reais",
   /** Vídeo real de fundo: vertical 9:16 no celular, recorte 16:9 do mesmo clipe no desktop. */
@@ -39,12 +41,8 @@ export const LP_RESULTS = {
 export const LP_STEPS = {
   kicker: "Como funciona",
   items: [
-    { n: "01", title: "Mande uma foto", text: "Pelo WhatsApp, do estofado que você quer tratar." },
-    {
-      n: "02",
-      title: "Receba o valor",
-      text: "Orçamento sem compromisso, com a data mais próxima da sua região.",
-    },
+    { n: "01", ...AVALIACAO.stepAsk },
+    { n: "02", ...AVALIACAO.stepPrice },
     {
       n: "03",
       title: "A equipe vai até você",
@@ -271,11 +269,11 @@ export const LP_CLOSING = {
   kicker: "Dúvidas rápidas",
   /** Índices das perguntas de CLOSING.faq mostradas aqui (as mais decisivas para fechar). */
   faqPick: [7, 2, 0, 3, 6, 8],
-  finalTitle: "Comece com uma foto.",
+  finalTitle: AVALIACAO.finalTitle,
   finalText: "A agenda é montada por região. Quanto antes você chamar, mais perto fica a sua data.",
-  cta: "Enviar foto no WhatsApp",
-  ctaMessage: "Olá, PROLAV! Quero um orçamento. Vou enviar uma foto do meu estofado.",
-  microproof: "Grátis e sem compromisso · Resposta em minutos · Técnicos uniformizados",
+  cta: AVALIACAO.cta,
+  ctaMessage: AVALIACAO.message,
+  microproof: AVALIACAO.microproof,
   /** Bloco "Onde atendemos" (SEO local). Bairros vêm de CLOSING.areas. */
   areaTitle: "Onde atendemos",
   areaText:

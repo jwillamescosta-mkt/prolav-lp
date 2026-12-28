@@ -4,9 +4,51 @@
 export const WHATSAPP_NUMBER = "5582996877190";
 export const WHATSAPP_DISPLAY = "(82) 99687-7190"; // (82) 99687-7190
 
+/**
+ * COMO A PESSOA RECEBE O VALOR — todos os textos sobre orçamento e avaliação ficam aqui.
+ * Falta a PROLAV confirmar: faz orçamento por foto? A avaliação é visita ou conversa? É gratuita?
+ * Até lá, não prometa preço por foto nem diga como é a avaliação ou se ela é grátis.
+ */
+export const AVALIACAO = {
+  // Botão flutuante (todas as páginas)
+  floatLabel: "Pedir orçamento",
+  floatMessage: "Olá, PROLAV! Quero um orçamento de higienização/blindagem de estofados.",
+
+  // Página /orcamento
+  metaDescription:
+    "Higienização e blindagem de sofás, colchões, tapetes e cadeiras em domicílio em Maceió e Alagoas. Conte o que precisa no WhatsApp e peça sua avaliação.",
+  message: "Olá, PROLAV! Quero um orçamento para o meu estofado.",
+  heroHint: "Conte o que precisa. A PROLAV avalia o estofado e passa o valor certo.",
+  stepAsk: {
+    title: "Conte o que precisa",
+    text: "Pelo WhatsApp, diga qual é o estofado e o que está incomodando.",
+  },
+  stepPrice: {
+    title: "Receba o valor certo",
+    text: "A PROLAV avalia o tecido, a mancha e o estado e passa o valor para aquele móvel, sem compromisso, com a data mais próxima da sua região.",
+  },
+  finalTitle: "Conte o que seu estofado precisa.",
+  cta: "Pedir minha avaliação",
+  microproof: "Sem compromisso · Resposta em minutos · Técnicos uniformizados",
+
+  // Perguntas frequentes (também vão para os dados estruturados do Google)
+  faqPrice:
+    "Depende do tamanho, do tecido, da mancha e do estado do estofado. Conte no WhatsApp o que precisa: a PROLAV avalia e passa o valor certo para aquele móvel, sem compromisso.",
+  faqHow:
+    "Você conta pelo WhatsApp o que precisa. A PROLAV avalia o tecido, a mancha e o estado do estofado e passa o valor certo para aquele móvel, sem compromisso.",
+
+  // Página inicial
+  homeFinalEmphasis: "Conte o que ele precisa.",
+  homeFinalText:
+    "Chame no WhatsApp e conte o que precisa. A PROLAV avalia o estofado e passa o valor certo para ele. A agenda é montada por região, então quanto antes você chamar, mais perto fica a sua data.",
+  homeFinalMessage: "Olá, PROLAV! Quero um orçamento de higienização para o meu estofado.",
+  homeQuizMicroproof: "Orçamento sem compromisso • Resposta em minutos",
+  homeResultsMessage: "Olá, PROLAV! Vi os resultados no site e quero um orçamento para o meu estofado.",
+  homeResultsMicroproof: "Resposta em minutos · Sem compromisso",
+};
+
 /** Mensagem base enviada no WhatsApp (origem vira uma frase natural; UTMs vão só para os eventos). */
-export const WHATSAPP_MESSAGE =
-  "Olá, PROLAV! Quero um orçamento grátis de higienização/blindagem de estofados.";
+export const WHATSAPP_MESSAGE = AVALIACAO.floatMessage;
 
 export const HERO = {
   badge: "Higienização & blindagem de estofados — Maceió/AL",
@@ -110,7 +152,7 @@ export const QUIZ = {
     Alta: "Seu estofado está no grupo que mais se beneficia de uma higienização profunda agora.",
   },
   cta: "Receber meu orçamento com esse diagnóstico",
-  microproof: "Orçamento sem compromisso • Resposta em minutos • Mande uma foto do estofado e agilizamos",
+  microproof: AVALIACAO.homeQuizMicroproof,
 };
 
 // ETAPA 4 — Resultados reais (antes → durante → depois no mesmo vídeo).
@@ -156,6 +198,6 @@ export const RESULTS = {
     },
   ] satisfies ResultCase[],
   cta: "Quero esse resultado no meu sofá",
-  ctaMessage: "Olá, PROLAV! Vi os resultados no site e quero um orçamento. Posso mandar uma foto do meu estofado?",
-  microproof: "Mande uma foto do estofado · Resposta em minutos · Sem compromisso",
+  ctaMessage: AVALIACAO.homeResultsMessage,
+  microproof: AVALIACAO.homeResultsMicroproof,
 };

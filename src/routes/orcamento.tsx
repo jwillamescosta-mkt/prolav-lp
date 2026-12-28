@@ -11,7 +11,7 @@ import { LeadQualifier } from "@/components/lp/LeadQualifier";
 import { InterviewSection } from "@/components/prolav/InterviewSection";
 import { SITE_URL, LP_CLOSING } from "@/data/lp";
 import { CLOSING } from "@/data/closing";
-import { WHATSAPP_NUMBER } from "@/data/content";
+import { AVALIACAO, WHATSAPP_NUMBER } from "@/data/content";
 // Fontes do título (LCP): pré-carregadas para o H1 não esperar o CSS descobrir o arquivo.
 // Vite deduplica pelo conteúdo, então é o mesmo arquivo que o @fontsource referencia.
 import fontTitle from "@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2?url";
@@ -23,8 +23,7 @@ export const Route = createFileRoute("/orcamento")({
       { title: "Higienização de Estofados em Maceió | Orçamento PROLAV" },
       {
         name: "description",
-        content:
-          "Higienização e blindagem de sofás, colchões, tapetes e cadeiras em domicílio em Maceió e Alagoas. Envie uma foto no WhatsApp e receba o orçamento.",
+        content: AVALIACAO.metaDescription,
       },
       // Página principal para o Google (e também a landing dos anúncios)
       { name: "robots", content: "index, follow" },

@@ -1,4 +1,6 @@
 // ETAPA 5 — Dúvidas (objeções do playbook), área atendida e CTA final.
+import { AVALIACAO } from "./content";
+
 export const CLOSING = {
   index: "05",
   kicker: "Antes de chamar",
@@ -9,20 +11,20 @@ export const CLOSING = {
     { q: "Meu sofá vai ficar encharcado?", a: "Não. A extratora injeta e suga ao mesmo tempo, então a água sai junto com a sujeira. O tempo de secagem varia com o tecido e o clima do dia, e a equipe informa a previsão no orçamento." },
     { q: "Os produtos são seguros para crianças, alérgicos e pets?", a: "Sim. Os produtos são hipoalergênicos, biodegradáveis e certificados." },
     { q: "Por que custa mais do que uma lavagem comum?", a: "A limpeza informal costuma usar sabão e água em excesso, que empurram a sujeira para a espuma e favorecem o mofo. Aqui você paga por extração profissional, produto certificado e cuidado com um estofado que vale milhares de reais." },
-    { q: "Como funciona o orçamento?", a: "Você manda uma foto do estofado pelo WhatsApp, conta o que quer tratar e recebe o valor. É grátis e sem compromisso." },
+    { q: "Como funciona o orçamento?", a: AVALIACAO.faqHow },
     { q: "Atendem empresas e emitem nota fiscal?", a: "Sim. Clínicas, escritórios, pousadas e hotéis, com nota fiscal e horário combinado para não parar o seu atendimento." },
     // Perguntas na forma como são buscadas no Google (FAQ da /orcamento)
-    { q: "Quanto custa higienizar um sofá em Maceió?", a: "Depende do tamanho, do tecido e do estado do estofado. Mande uma foto pelo WhatsApp e receba o orçamento grátis e sem compromisso." },
+    { q: "Quanto custa higienizar um sofá em Maceió?", a: AVALIACAO.faqPrice },
     { q: "Quais bairros de Maceió vocês atendem?", a: "Atendemos em domicílio Ponta Verde, Pajuçara, Jatiúca, Mangabeiras, Cruz das Almas, Jacarecica, Guaxuma, Farol, Gruta de Lourdes, Serraria, Aldebaran, San Nicolas e a região metropolitana de Maceió." },
   ],
   areaTitle: "Atendimento em domicílio em Maceió e região metropolitana",
   areas: ["Ponta Verde", "Pajuçara", "Jatiúca", "Mangabeiras", "Cruz das Almas", "Jacarecica", "Guaxuma", "Farol", "Gruta de Lourdes", "Serraria", "Aldebaran", "San Nicolas"],
   finalTitle: "Seu sofá limpo por dentro.",
-  finalEmphasis: "Comece com uma foto.",
-  finalText: "Mande uma foto do estofado no WhatsApp e receba o orçamento. A agenda é montada por região, então quanto antes você chamar, mais perto fica a sua data.",
-  cta: "Enviar foto e pedir orçamento",
-  ctaMessage: "Olá, PROLAV! Quero um orçamento de higienização. Vou enviar uma foto do meu estofado.",
-  microproof: "Grátis e sem compromisso · Resposta em minutos · Técnicos uniformizados",
+  finalEmphasis: AVALIACAO.homeFinalEmphasis,
+  finalText: AVALIACAO.homeFinalText,
+  cta: AVALIACAO.cta,
+  ctaMessage: AVALIACAO.homeFinalMessage,
+  microproof: AVALIACAO.microproof,
   instagram: { handle: "@prolav_higienizacao", url: "https://www.instagram.com/prolav_higienizacao/" },
   footer: "PROLAV Higienização & Estética · Maceió/AL · Desde 2021 · Emitimos nota fiscal",
 };

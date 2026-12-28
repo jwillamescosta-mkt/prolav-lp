@@ -7,7 +7,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { captureUtms, openWhatsApp } from "@/lib/tracking";
 import { startLead } from "@/lib/qualification";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { WHATSAPP_MESSAGE } from "@/data/content";
+import { AVALIACAO, WHATSAPP_MESSAGE } from "@/data/content";
 
 export function WhatsAppFloat() {
   // Começa oculto: não pisca sobre o CTA da hero antes do observer (o efeito libera nas demais páginas)
@@ -32,7 +32,7 @@ export function WhatsAppFloat() {
     <button
       onClick={() => startLead("float", WHATSAPP_MESSAGE, openWhatsApp)}
       // Nome acessível contém o texto visível (WCAG 2.5.3)
-      aria-label="Orçamento grátis pelo WhatsApp"
+      aria-label={`${AVALIACAO.floatLabel} pelo WhatsApp`}
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
       className={`btn-whatsapp fixed bottom-4 right-4 z-50 h-14 !rounded-full px-5 text-sm shadow-[var(--shadow-wa)] transition-[opacity,transform] duration-300 ${
@@ -41,7 +41,7 @@ export function WhatsAppFloat() {
     >
       <WhatsAppIcon className="h-6 w-6" />
       {/* Rótulo visível: botão só com ícone converte menos */}
-      <span aria-hidden="true">Orçamento grátis</span>
+      <span aria-hidden="true">{AVALIACAO.floatLabel}</span>
     </button>
   );
 }
