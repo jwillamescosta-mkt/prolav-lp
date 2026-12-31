@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
                 ...CLOSING.areas.map((name) => ({ "@type": "Place", name: `${name}, Maceió - AL` })),
               ],
               address: { "@type": "PostalAddress", addressLocality: "Maceió", addressRegion: "AL", addressCountry: "BR" },
-              sameAs: [CLOSING.instagram.url],
+              sameAs: [CLOSING.instagram.url, CLOSING.facebook.url, CLOSING.google.profileUrl],
               priceRange: "$$$",
               foundingDate: "2021",
               geo: { "@type": "GeoCoordinates", latitude: -9.6658, longitude: -35.7353 },
