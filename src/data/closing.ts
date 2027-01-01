@@ -24,6 +24,13 @@ export const CLOSING = {
   ctaMessage: "Olá, PROLAV! Quero um orçamento de higienização. Vou enviar uma foto do meu estofado.",
   microproof: "Grátis e sem compromisso · Resposta em minutos · Técnicos uniformizados",
   instagram: { handle: "@prolav_higienizacao", url: "https://www.instagram.com/prolav_higienizacao/" },
+  facebook: { url: "https://www.facebook.com/prolavhigienizacaoestetica" },
+  // Perfil da Empresa no Google: link público do perfil (dados estruturados) e link para avaliar
+  google: {
+    profileUrl: "https://maps.google.com/?cid=3782847172490641079",
+    reviewUrl: "https://g.page/r/Cbc-5QN2X380ECE/review",
+    reviewLabel: "Já é cliente? Avalie a PROLAV no Google",
+  },
   footer: "PROLAV Higienização & Estética · Maceió/AL · Desde 2021 · Emitimos nota fiscal",
 };
 

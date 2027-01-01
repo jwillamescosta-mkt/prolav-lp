@@ -79,6 +79,14 @@ export function LpClosing() {
           >
             Instagram {CLOSING.instagram.handle}
           </a>
+          <a
+            href={CLOSING.google.reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-arrow self-start text-ice"
+          >
+            {CLOSING.google.reviewLabel}
+          </a>
           <a href="/privacidade" className="link-arrow self-start text-ice">
             Política de Privacidade
           </a>
