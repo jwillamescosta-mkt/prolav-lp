@@ -299,6 +299,8 @@
 .xray-inside { background: var(--slate-deep); }
 .xray-label { display: block; white-space: nowrap; padding: 4px 0 4px 10px; border-left: 1px solid var(--brand-green); color: var(--ice); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .xray-static-labels { position: absolute; right: 5%; top: 30%; display: flex; flex-direction: column; gap: 32px; }
+/* Sem 3D no computador: afasta os rótulos do indicador de progresso */
+.xray-pin .xray-static-labels { right: 20%; }
 .xray-proof { position: relative; width: min(26vw, 330px); aspect-ratio: 9/16; overflow: hidden; border-radius: 2px; }
 .proof-caption { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 6px; padding: 14px 14px; color: var(--ice); background: linear-gradient(transparent, color-mix(in oklab, var(--navy-deep) 85%, transparent)); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .xray-progress { position: absolute; right: 24px; top: 40%; display: flex; flex-direction: column; gap: 32px; font-size: 10px; }
