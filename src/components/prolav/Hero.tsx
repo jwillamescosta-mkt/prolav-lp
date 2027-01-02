@@ -1,12 +1,13 @@
 // HERO — composição editorial em duas colunas: texto à esquerda, registro real à direita.
 // O texto renderiza no servidor (LCP); a cena 3D entra depois, só no navegador e bem discreta.
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { HERO, HERO_MEDIA } from "@/data/content";
 import { openWhatsApp } from "@/lib/tracking";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { ViewportVideo } from "./ViewportVideo";
+import { SceneGuard } from "./SceneGuard";
 
 const HeroScene = lazy(() => import("./HeroScene"));
 
@@ -55,11 +56,11 @@ export function Hero({ media }: { media?: ReactNode }) {
       <div className="absolute inset-0 -z-10 opacity-50" aria-hidden="true">
         {media ??
           (scene && (
-            <Suspense fallback={null}>
+            <SceneGuard>
               <div className="h-full w-full motion-safe:animate-[fade-in_1.6s_ease-out]">
                 <HeroScene {...scene} active={onScreen} />
               </div>
-            </Suspense>
+            </SceneGuard>
           ))}
         <div className="absolute inset-0 bg-hero-veil" />
       </div>

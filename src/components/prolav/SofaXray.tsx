@@ -1,17 +1,20 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { PROBLEM } from "@/data/content";
 import { proofMedia } from "./ProblemMedia";
 import { ViewportVideo } from "./ViewportVideo";
 import { AnimatedTitle } from "./AnimatedTitle";
+import { SceneGuard } from "./SceneGuard";
 
 const Scene = lazy(() => import("./SofaXrayScene"));
 
 function LazyScene({ progress, stage, lite = false }: { progress?: MotionValue<number>; stage?: number; lite?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [failed, setFailed] = useState(false);
   const reduced = useReducedMotion();
+  const still = reduced || failed;
   useEffect(() => {
     const node = ref.current;
     if (!node || reduced) return;
@@ -19,8 +22,8 @@ function LazyScene({ progress, stage, lite = false }: { progress?: MotionValue<n
     observer.observe(node); return () => observer.disconnect();
   }, [reduced]);
   return <div ref={ref} className={`absolute inset-0 ${stage === 1 ? "xray-inside" : "xray-fabric"}`} aria-hidden="true">
-    {!reduced && visible && <Suspense fallback={null}><Scene progress={progress} stage={stage} lite={lite} /></Suspense>}
-    {reduced && stage === 1 && <div className="xray-static-labels">{PROBLEM.contaminants.map((label) => <span className="xray-label" key={label}>{label}</span>)}</div>}
+    {!still && visible && <SceneGuard onUnavailable={() => setFailed(true)}><Scene progress={progress} stage={stage} lite={lite} /></SceneGuard>}
+    {still && stage === 1 && <div className="xray-static-labels">{PROBLEM.contaminants.map((label) => <span className="xray-label" key={label}>{label}</span>)}</div>}
   </div>;
 }
 
